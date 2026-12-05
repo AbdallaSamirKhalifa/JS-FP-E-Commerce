@@ -2,37 +2,148 @@
   "users": [
     {
       "id": 1,
-      "name": "Jane Doe",
-      "role": "user",
+      "name": "Admin User",
+      "role": "admin",
       "isActive": true,
-      "isDeleted": false,
-      "email": "jane@example.com",
-      "password": "hashed_password"
+      "email": "admin@example.com",
+      "password": "admin123"
     },
     {
       "id": 2,
+      "name": "Jane Doe",
+      "role": "user",
+      "isActive": true,
+      "email": "jane@example.com",
+      "password": "user123"
+    },
+    {
+      "id": 3,
       "name": "John Smith",
       "role": "user",
       "isActive": true,
-      "isDeleted": false,
       "email": "john@example.com",
-      "password": "hashed_password"
+      "password": "user123"
+    },
+    {
+      "id": 4,
+      "name": "Banned User",
+      "role": "user",
+      "isActive": false,
+      "email": "banned@example.com",
+      "password": "user123"
     }
   ],
   "products": [
     {
       "id": 1,
       "title": "Smart Watch",
-      "description": "Water resistant smart watch with heart rate tracking",
+      "description": "Water resistant smart watch with heart rate tracking and a seven-day battery life.",
       "category": "electronics",
-      "image": "data:image/png;base64,...",
-      "sellerId": 1,
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzFlM2E4YSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlNtYXJ0IFdhdGNoPC90ZXh0Pjwvc3ZnPg==",
+      "sellerId": 2,
       "price": 150,
       "stock": 25,
+      "isApproved": true
+    },
+    {
+      "id": 2,
+      "title": "Wireless Headphones",
+      "description": "Over-ear wireless headphones with noise cancellation and a padded carrying case.",
+      "category": "electronics",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzdjM2FlZCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPldpcmVsZXNzIEhlYWRwaG9uZXM8L3RleHQ+PC9zdmc+",
+      "sellerId": 2,
+      "price": 80,
+      "stock": 40,
+      "isApproved": true
+    },
+    {
+      "id": 3,
+      "title": "Running Shoes",
+      "description": "Lightweight running shoes with a breathable mesh upper and cushioned sole.",
+      "category": "fashion",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzA0Nzg1NyIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJ1bm5pbmcgU2hvZXM8L3RleHQ+PC9zdmc+",
+      "sellerId": 3,
+      "price": 45,
+      "stock": 30,
+      "isApproved": true
+    },
+    {
+      "id": 4,
+      "title": "Ceramic Coffee Mug",
+      "description": "Hand-glazed ceramic mug that holds 350 ml of your favorite hot drink.",
+      "category": "home",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2I0NTMwOSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkNlcmFtaWMgQ29mZmVlIE11ZzwvdGV4dD48L3N2Zz4=",
+      "sellerId": 2,
+      "price": 18,
+      "stock": 60,
+      "isApproved": true
+    },
+    {
+      "id": 5,
+      "title": "Yoga Mat",
+      "description": "Non-slip yoga mat with alignment marks and a carrying strap.",
+      "category": "sports",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2JlMTIzYyIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPllvZ2EgTWF0PC90ZXh0Pjwvc3ZnPg==",
+      "sellerId": 3,
+      "price": 35,
+      "stock": 20,
+      "isApproved": true
+    },
+    {
+      "id": 6,
+      "title": "Leather Backpack",
+      "description": "Durable leather backpack with a padded laptop sleeve and two side pockets.",
+      "category": "fashion",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzM3NDE1MSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkxlYXRoZXIgQmFja3BhY2s8L3RleHQ+PC9zdmc+",
+      "sellerId": 2,
+      "price": 120,
+      "stock": 12,
+      "isApproved": true
+    },
+    {
+      "id": 7,
+      "title": "Desk Lamp",
+      "description": "Adjustable LED desk lamp with three brightness levels. Pending admin approval.",
+      "category": "home",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBlNzQ5MCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkRlc2sgTGFtcDwvdGV4dD48L3N2Zz4=",
+      "sellerId": 3,
+      "price": 55,
+      "stock": 15,
+      "isApproved": false
+    },
+    {
+      "id": 8,
+      "title": "Gaming Mouse",
+      "description": "Wireless gaming mouse with programmable buttons. Pending approval and currently out of stock.",
+      "category": "electronics",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzlhMzQxMiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkdhbWluZyBNb3VzZTwvdGV4dD48L3N2Zz4=",
+      "sellerId": 2,
+      "price": 65,
+      "stock": 0,
       "isApproved": false
     }
   ],
   "orders": [
-    { "id": 1, "productId": 1, "userId": 2, "quantity": 1, "totalAmount": 150 }
+    {
+      "id": 1,
+      "productId": 1,
+      "userId": 3,
+      "quantity": 1,
+      "totalAmount": 150
+    },
+    {
+      "id": 2,
+      "productId": 3,
+      "userId": 2,
+      "quantity": 2,
+      "totalAmount": 90
+    },
+    {
+      "id": 3,
+      "productId": 4,
+      "userId": 3,
+      "quantity": 3,
+      "totalAmount": 54
+    }
   ]
 }

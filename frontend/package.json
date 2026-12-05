@@ -8,7 +8,9 @@
     "build": "parcel build"
   },
   "devDependencies": {
-    "parcel": "^2.16.4"
+    "@tailwindcss/postcss": "^4.3.5",
+    "parcel": "^2.16.4",
+    "tailwindcss": "^4.3.5"
   },
   "allowScripts": {
     "lmdb@2.8.5": true,

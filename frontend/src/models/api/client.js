@@ -1,4 +1,4 @@
-import { TIMEOUT_SEC } from "./config.js";
+import { TIMEOUT_SEC } from "../../config.js";
 const onAbort = function (url, reason) {
   console.error(`Request for ${url} was aborted, Reason: ${reason}`);
 };
