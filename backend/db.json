@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Jane Doe",
+      "role": "user",
+      "isActive": true,
+      "isDeleted": false,
+      "email": "jane@example.com",
+      "password": "hashed_password"
+    },
+    {
+      "id": 2,
+      "name": "John Smith",
+      "role": "user",
+      "isActive": true,
+      "isDeleted": false,
+      "email": "john@example.com",
+      "password": "hashed_password"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "title": "Smart Watch",
+      "description": "Water resistant smart watch with heart rate tracking",
+      "category": "electronics",
+      "image": "data:image/png;base64,...",
+      "sellerId": 1,
+      "price": 150,
+      "stock": 25,
+      "isApproved": false
+    }
+  ],
+  "orders": [
+    { "id": 1, "productId": 1, "userId": 2, "quantity": 1, "totalAmount": 150 }
+  ]
+}
