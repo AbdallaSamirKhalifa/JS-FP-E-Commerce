@@ -1,34 +1,50 @@
 import { TIMEOUT_SEC } from "../../config.js";
+import ApiError from "../../errors/api-error.js";
+import NotFoundError from "../../errors/not-found-error.js";
 const onAbort = function (url, reason) {
   console.error(`Request for ${url} was aborted, Reason: ${reason}`);
 };
 export const AJAX = async function (
   url,
-  { data = undefined, method = "GET" } = {},
+  { data = undefined, method = "GET", headers } = {},
 ) {
   const signal = AbortSignal.timeout(TIMEOUT_SEC * 1000);
   const handleAbort = () => onAbort(url, signal.reason);
+  signal.addEventListener("abort", handleAbort);
+  const options = { method, signal };
 
-  try {
-    signal.addEventListener("abort", handleAbort);
-    const options = { method, signal };
-    if (data) {
+  if (data !== undefined) {
+    if (headers)
       options.headers = {
-        "Content-Type": "application/json",
+        ["Content-Type"]: "application/json",
+        ...headers,
       };
-      options.body = JSON.stringify(data);
-    }
-    const response = await fetch(url, options);
-    const responseData = await response.json();
-
-    if (!response.ok)
-      throw new Error(
-        `Request Error ${responseData.message} (${response.status})`,
-      );
-    return responseData;
+    else
+      options.headers = {
+        ["Content-Type"]: "application/json",
+      };
+    options.body = JSON.stringify(data);
+  }
+  let response;
+  try {
+    response = await fetch(url, options);
   } catch (err) {
-    throw err;
+    if (err.name === "TimeoutError" || err.name === "AbortError")
+      throw new ApiError(`Request time out after ${TIMEOUT_SEC}s.`, 408);
+    throw new ApiError(err.message || "Network error.", 0);
   } finally {
     signal.removeEventListener("abort", handleAbort);
   }
+
+  if (response.status === 404) throw new NotFoundError("Resource Not found");
+
+  if (!response.ok)
+    throw new ApiError(
+      `Request error: (${response.status}) ${response.statusText}`,
+      response.status,
+    );
+
+  if (response.status === 204) return null;
+
+  return await response.json();
 };
