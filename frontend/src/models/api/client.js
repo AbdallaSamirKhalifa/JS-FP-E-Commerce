@@ -36,7 +36,8 @@ export const AJAX = async function (
     signal.removeEventListener("abort", handleAbort);
   }
 
-  if (response.status === 404) throw new NotFoundError("Resource Not found");
+  if (response.status >= 400 && response.status < 500)
+    throw new NotFoundError("You have done something wrong");
 
   if (!response.ok)
     throw new ApiError(
