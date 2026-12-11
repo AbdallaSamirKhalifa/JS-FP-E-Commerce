@@ -91,21 +91,6 @@ export class Product {
     }
   }
 
-  /**
-   * The json payload does not include ID, so you can safely send it to the BE
-   */
-  toCreatePayload(session) {
-    return {
-      title: this.title,
-      description: this.description,
-      category: this.category,
-      image: this.image,
-      sellerId: normalizeId(session.id),
-      price: this.price,
-      stock: this.stock,
-      isApproved: false,
-    };
-  }
   toUpdatePayload(updates = {}) {
     const obj = {};
     for (const key in updates)
@@ -137,10 +122,23 @@ export class Product {
     this.isApproved = false;
   }
 
-  toPayload() {
+  getCreatePayload() {
     return { ...this };
   }
 
+  getUpdatePayload() {
+    return {
+      title: this.title,
+      description: this.description,
+      category: this.category,
+      image: this.image,
+      price: this.price,
+      stock: this.stock,
+    };
+  }
+  clone() {
+    return new Product({ ...this, id: this.#id });
+  }
   static fromPayload(payload) {
     return new Product(payload);
   }

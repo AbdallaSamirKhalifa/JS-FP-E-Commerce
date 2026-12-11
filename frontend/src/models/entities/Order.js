@@ -21,10 +21,10 @@ export class Order {
     this.validate();
   }
 
-  set orderId(ordId) {
+  set id(ordId) {
     this.#orderId = ordId;
   }
-  get orderId() {
+  get id() {
     return this.#orderId;
   }
 

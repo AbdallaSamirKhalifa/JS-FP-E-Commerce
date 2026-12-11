@@ -71,11 +71,12 @@ export class User {
       email: this.email,
       role: this.role,
       isActive: this.isActive,
+      isAdmin: this.isAdmin(),
     };
   }
 
   toSessionEntity() {
-    return { ...this.toSafeJSON(), isAdmin: this.isAdmin() };
+    return { ...this.toSafeJSON() };
   }
 
   static fromPayload(payload) {
