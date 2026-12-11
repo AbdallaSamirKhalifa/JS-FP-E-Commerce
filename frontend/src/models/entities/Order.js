@@ -1,5 +1,5 @@
 import { normalizeId } from "../../utils/validation.helper.js";
-import ValidationError from "../../errors/validation-error.js";
+import {ValidationError} from "../../errors/validation-error.js";
 export class Order {
   #orderId;
   /**

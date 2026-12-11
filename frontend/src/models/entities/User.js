@@ -1,5 +1,5 @@
 import { normalizeId, EMAIL_RE } from "../../utils/validation.helper.js";
-import ValidationError from "../../errors/validation-error.js";
+import {ValidationError} from "../../errors/validation-error.js";
 export class User {
   #id;
 

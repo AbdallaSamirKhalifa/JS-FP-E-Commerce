@@ -4,7 +4,7 @@ import {
   IMAGE_RE,
   EDITABLE,
 } from "../../utils/validation.helper.js";
-import ValidationError from "../../errors/validation-error.js";
+import { ValidationError } from "../../errors/validation-error.js";
 export class Product {
   #id;
   /**

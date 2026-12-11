@@ -1,5 +1,5 @@
-import { STORAGE_KEY } from "../config";
-import ValidationError from "../errors/validation-error";
+import { STORAGE_KEY } from "../config.js";
+import { ValidationError } from "../errors/validation-error.js";
 
 let current = {
   id: -1,

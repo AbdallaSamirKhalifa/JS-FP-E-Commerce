@@ -1,7 +1,7 @@
-import { API_URL } from "../../config";
-import { getParameterString } from "../../utils/url.helper";
-import { normalizeId } from "../../utils/validation.helper";
-import { AJAX } from "./client";
+import { API_URL } from "../../config.js";
+import { getParameterString } from "../../utils/url.helper.js";
+import { normalizeId } from "../../utils/validation.helper.js";
+import { AJAX } from "./client.js";
 const ENDPOINT = `${API_URL}/products`;
 
 //any

@@ -1,5 +1,5 @@
 import { TIMEOUT_SEC } from "../../config.js";
-import ApiError from "../../errors/api-error.js";
+import { ApiError } from "../../errors/api-error.js";
 const onAbort = function (url, reason) {
   console.error(`Request for ${url} was aborted, Reason: ${reason}`);
 };

@@ -1,4 +1,4 @@
-import ValidationError from "../errors/validation-error.js";
+import { ValidationError } from "../errors/validation-error.js";
 import * as repo from "../models/api/product.api.js";
 import { Product } from "../models/entities/Product.js";
 import * as session from "./session.service.js";
@@ -8,8 +8,6 @@ import { UnauthorizedActionError } from "../errors/unauthorized-action.js";
 import { NotFoundError } from "../errors/not-found-error.js";
 
 export const getProductById = async (id) => {
-  authHelper.authorizeUser();
-
   let product = await repo.getProductById(id);
   const viewer = session.isLoggedIn() ? session.getLoggedInUser() : null;
   product = Product.fromPayload(product);
