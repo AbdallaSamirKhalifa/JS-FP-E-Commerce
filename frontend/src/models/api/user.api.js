@@ -21,10 +21,9 @@ export const updateUser = async (userId, changes, headers) =>
     method: "PATCH",
   });
 export const createUser = async (user, headers) => {
-  const user = await AJAX(`${ENDPOINT}`, {
+  return await AJAX(`${ENDPOINT}`, {
     data: user,
     method: "POST",
     headers,
   });
-  return user;
 };

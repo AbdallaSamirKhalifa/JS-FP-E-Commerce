@@ -1,6 +1,5 @@
 import { TIMEOUT_SEC } from "../../config.js";
 import ApiError from "../../errors/api-error.js";
-import NotFoundError from "../../errors/not-found-error.js";
 const onAbort = function (url, reason) {
   console.error(`Request for ${url} was aborted, Reason: ${reason}`);
 };
@@ -37,7 +36,10 @@ export const AJAX = async function (
   }
 
   if (response.status >= 400 && response.status < 500)
-    throw new NotFoundError("You have done something wrong");
+    throw new ApiError(
+      `You have done something wrong\n${response.status} ${response.statusText}`,
+      response.status,
+    );
 
   if (!response.ok)
     throw new ApiError(
