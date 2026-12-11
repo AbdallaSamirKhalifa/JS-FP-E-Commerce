@@ -1,7 +1,7 @@
 import { STORAGE_KEY } from "../config";
 import ValidationError from "../errors/validation-error";
 
-const current = {
+let current = {
   id: -1,
   name: "",
   email: "",
@@ -9,12 +9,20 @@ const current = {
   isActive: false,
   isAdmin: false,
 };
-export const getSession = () => {
-  current = { ...readStorage() };
+export const getLoggedInUser = () => {
+  if (!current || current.id === -1) throw new Error("No logged in user");
+
   return current;
 };
-export const isLoggedIn = () => current && current.id != -1;
-export const isAdmin = () => current && current.isAdmin;
+export const getLoggedInUserId = () => current.id;
+export const getSession = () => {
+  const temp = readStorage();
+  if (!temp) return current;
+  current = { ...temp };
+  return current;
+};
+export const isLoggedIn = () => current && current.id !== -1;
+export const isAdmin = () => current && current.id !== -1 && current.isAdmin;
 export const setSession = (user) => {
   if (user.password)
     throw new ValidationError("User should not contain password");
@@ -22,8 +30,7 @@ export const setSession = (user) => {
   current = { ...user };
 };
 export const clearSession = () => {
-  localStorage.clear();
-  current = null;
+  localStorage.removeItem(STORAGE_KEY);
   current.id = -1;
 };
 function readStorage() {

@@ -8,6 +8,7 @@ export const EDITABLE = [
   "price",
   "stock",
 ];
+export const USER_SELF_EDITABLE = ["name", "email", "password"];
 export const normalizeId = function (id) {
   if (!id || (typeof id === "string" && id.trim() === ""))
     throw new Error("Invalid Id: Value is missing");
