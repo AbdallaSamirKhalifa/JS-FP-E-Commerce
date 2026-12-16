@@ -1,5 +1,13 @@
 import { buttonTemplate } from "./button.component.js";
 
+/**
+ * Renders the cart icon plus its count bubble.
+ *
+ * Role: internal visual piece used by `cartButtonTemplate`.
+ *
+ * @param {number|string} cartCount Number shown in the cart badge.
+ * @returns {string} Icon and count markup.
+ */
 function cartIconTemplate(cartCount) {
   return `<span class="relative inline-flex">
       <i class="fa-solid fa-cart-shopping text-lg" aria-hidden="true"></i>
@@ -7,6 +15,16 @@ function cartIconTemplate(cartCount) {
     </span>`;
 }
 
+/**
+ * Renders a cart button that opens the cart drawer via the shell `open-cart` action.
+ *
+ * Role: reusable cart trigger for the desktop navbar, mobile bar, and mobile menu.
+ *
+ * @param {number|string} cartCount Number shown in the cart badge.
+ * @param {string} styling Trusted layout/display classes.
+ * @param {boolean} showLabel Whether to render the visible "Cart" label.
+ * @returns {string} Cart button HTML string.
+ */
 export function cartButtonTemplate(cartCount, styling, showLabel) {
   let label = "";
   if (showLabel) {
