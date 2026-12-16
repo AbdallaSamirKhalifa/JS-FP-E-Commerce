@@ -1,12 +1,11 @@
-import { getPathName } from "./utils/navigation.helper.js";
-import { showHome } from "./controllers/home.controller.js";
+import { getPathName, getQuery } from "./utils/navigation.helper.js";
+import { showCatalog } from "./controllers/catalog.controller.js";
 import { messageCardTemplate } from "./views/components/message-card.component.js";
 
 const routes = {
-  "/": showHome,
+  "/": showCatalog,
 };
 
-// Run on every hash change.
 async function handleRoute() {
   const pathname = getPathName();
   const page = routes[pathname];
@@ -22,7 +21,7 @@ async function handleRoute() {
     return;
   }
 
-  await page();
+  await page({ params: {}, query: getQuery() });
 }
 
 export function startRouter() {
