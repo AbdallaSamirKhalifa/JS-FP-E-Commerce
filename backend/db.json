@@ -43,7 +43,7 @@
       "sellerId": 2,
       "price": 150,
       "stock": 25,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 2,
@@ -54,7 +54,7 @@
       "sellerId": 2,
       "price": 80,
       "stock": 40,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 3,
@@ -65,7 +65,7 @@
       "sellerId": 3,
       "price": 45,
       "stock": 30,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 4,
@@ -76,7 +76,7 @@
       "sellerId": 2,
       "price": 18,
       "stock": 60,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 5,
@@ -87,7 +87,7 @@
       "sellerId": 3,
       "price": 35,
       "stock": 20,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 6,
@@ -98,7 +98,7 @@
       "sellerId": 2,
       "price": 120,
       "stock": 12,
-      "isApproved": true
+      "status": "approved"
     },
     {
       "id": 7,
@@ -109,7 +109,7 @@
       "sellerId": 3,
       "price": 55,
       "stock": 15,
-      "isApproved": false
+      "status": "pending"
     },
     {
       "id": 8,
@@ -120,7 +120,95 @@
       "sellerId": 2,
       "price": 65,
       "stock": 0,
-      "isApproved": false
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "title": "USB-C Charging Cable",
+      "description": "Durable braided USB-C cable for fast charging and everyday device connections.",
+      "category": "electronics",
+      "sellerId": 2,
+      "price": 12,
+      "stock": 100,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBmNzY2ZSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlVTQi1DIENoYXJnaW5nIENhYmxlPC90ZXh0Pjwvc3ZnPg=="
+    },
+    {
+      "id": 10,
+      "title": "Bluetooth Speaker",
+      "description": "Compact portable speaker with clear sound, deep bass, and a long-lasting battery.",
+      "category": "electronics",
+      "sellerId": 2,
+      "price": 60,
+      "stock": 8,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzdjM2FlZCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkJsdWV0b290aCBTcGVha2VyPC90ZXh0Pjwvc3ZnPg=="
+    },
+    {
+      "id": 11,
+      "title": "Classic Denim Jacket",
+      "description": "Timeless denim jacket with a comfortable fit and durable button-front design.",
+      "category": "fashion",
+      "sellerId": 3,
+      "price": 95,
+      "stock": 14,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzFkNGVkOCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkNsYXNzaWMgRGVuaW0gSmFja2V0PC90ZXh0Pjwvc3ZnPg=="
+    },
+    {
+      "id": 12,
+      "title": "Canvas Sneakers",
+      "description": "Lightweight everyday sneakers with a flexible sole and breathable canvas upper.",
+      "category": "fashion",
+      "sellerId": 3,
+      "price": 55,
+      "stock": 4,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2JlMTIzYyIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkNhbnZhcyBTbmVha2VyczwvdGV4dD48L3N2Zz4="
+    },
+    {
+      "id": 13,
+      "title": "Scented Candle Set",
+      "description": "Relaxing set of three scented candles for a cozy home atmosphere.",
+      "category": "home",
+      "sellerId": 2,
+      "price": 24,
+      "stock": 35,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2I0NTMwOSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlNjZW50ZWQgQ2FuZGxlIFNldDwvdGV4dD48L3N2Zz4="
+    },
+    {
+      "id": 14,
+      "title": "Stainless Steel Water Bottle",
+      "description": "Insulated reusable water bottle that keeps drinks cold or hot for hours.",
+      "category": "sports",
+      "sellerId": 3,
+      "price": 22,
+      "stock": 0,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzAzNjlhMSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPldhdGVyIEJvdHRsZTwvdGV4dD48L3N2Zz4="
+    },
+    {
+      "id": 15,
+      "title": "Resistance Bands Set",
+      "description": "Set of five resistance bands for home workouts, stretching, and strength training.",
+      "category": "sports",
+      "sellerId": 3,
+      "price": 28,
+      "stock": 22,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzE1ODAzZCIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPlJlc2lzdGFuY2UgQmFuZHMgU2V0PC90ZXh0Pjwvc3ZnPg=="
+    },
+    {
+      "id": 16,
+      "title": "Laptop Stand",
+      "description": "Adjustable aluminum laptop stand for a comfortable viewing angle and better airflow.",
+      "category": "electronics",
+      "sellerId": 2,
+      "price": 42,
+      "stock": 9,
+      "status": "approved",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkxhcHRvcCBTdGFuZDwvdGV4dD48L3N2Zz4="
     }
   ],
   "orders": [
@@ -128,21 +216,37 @@
       "id": 1,
       "userId": 3,
       "items": [
-        { "productId": 1, "quantity": 1 },
-        { "productId": 4, "quantity": 2 }
+        {
+          "productId": 1,
+          "quantity": 1
+        },
+        {
+          "productId": 4,
+          "quantity": 2
+        }
       ],
       "totalAmount": 186
     },
     {
       "id": 2,
       "userId": 2,
-      "items": [{ "productId": 3, "quantity": 2 }],
+      "items": [
+        {
+          "productId": 3,
+          "quantity": 2
+        }
+      ],
       "totalAmount": 90
     },
     {
       "id": 3,
       "userId": 3,
-      "items": [{ "productId": 4, "quantity": 3 }],
+      "items": [
+        {
+          "productId": 4,
+          "quantity": 3
+        }
+      ],
       "totalAmount": 54
     }
   ]

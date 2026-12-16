@@ -5,7 +5,7 @@ const onAbort = function (url, reason) {
 };
 export const AJAX = async function (
   url,
-  { data = undefined, method = "GET", headers } = {},
+  { data = undefined, method = "GET", headers, includeHeaders = false } = {},
 ) {
   const signal = AbortSignal.timeout(TIMEOUT_SEC * 1000);
   const handleAbort = () => onAbort(url, signal.reason);
@@ -49,5 +49,11 @@ export const AJAX = async function (
 
   if (response.status === 204) return null;
 
-  return await response.json();
+  const body = await response.json();
+
+  if (includeHeaders) {
+    return { data: body, headers: response.headers };
+  }
+
+  return body;
 };

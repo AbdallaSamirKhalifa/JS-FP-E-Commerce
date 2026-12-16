@@ -1,5 +1,12 @@
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i;
+
+export const PRODUCT_STATUS = {
+  PENDING: "pending",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+};
+export const PRODUCT_STATUSES = Object.values(PRODUCT_STATUS);
 export const EDITABLE = [
   "title",
   "description",

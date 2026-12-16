@@ -99,6 +99,14 @@ module.exports = function ordersMiddleware(req, res, next) {
         });
         return;
       }
+      // Only approved, non-deleted products can be bought. Rejected/pending
+      // products stay in the database so old orders can still show them.
+      if (product.isDeleted || product.status !== "approved") {
+        res.status(400).json({
+          message: `${product.title} is not available right now.`,
+        });
+        return;
+      }
       if (quantity > product.stock) {
         res.status(400).json({
           message: `Only ${product.stock} item(s) left in stock for ${product.title}.`,

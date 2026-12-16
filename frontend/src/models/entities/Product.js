@@ -3,12 +3,16 @@ import {
   normalizeId,
   IMAGE_RE,
   EDITABLE,
+  PRODUCT_STATUS,
+  PRODUCT_STATUSES,
 } from "../../utils/validation.helper.js";
 import { ValidationError } from "../../errors/validation-error.js";
+
 export class Product {
   #id;
+
   /**
-   * The constructor throws an error if any of the fields does not follow the state
+   * The constructor throws an error if any of the fields does not follow the state.
    * @param {Object} param0
    * @param {number|null} [param0.id=null]
    * @param {string} param0.title
@@ -17,8 +21,8 @@ export class Product {
    * @param {number} param0.sellerId
    * @param {number} param0.price
    * @param {number} param0.stock
-   * @param {string} param0.image Base64 or URL string
-   * @param {boolean} param0.isApproved
+   * @param {string} param0.image Base64 data URL
+   * @param {string} [param0.status="pending"] pending | approved | rejected
    */
   constructor({
     id = null,
@@ -29,7 +33,7 @@ export class Product {
     price = null,
     stock = null,
     image = null,
-    isApproved = false,
+    status = PRODUCT_STATUS.PENDING,
   } = {}) {
     this.#id = id === null ? null : normalizeId(id);
     this.title = title;
@@ -39,7 +43,7 @@ export class Product {
     this.sellerId = normalizeId(sellerId);
     this.price = price;
     this.stock = stock;
-    this.isApproved = isApproved;
+    this.status = status;
     this.validate();
   }
 
@@ -51,7 +55,7 @@ export class Product {
   }
 
   isVisibleTo(viewer) {
-    if (this.isApproved) return true;
+    if (this.status === PRODUCT_STATUS.APPROVED) return true;
 
     return this.canManage(viewer);
   }
@@ -60,6 +64,7 @@ export class Product {
     if (!user) return false;
     return user.role === "admin" || isSameId(this.sellerId, user.id);
   }
+
   validate() {
     if (typeof this.title !== "string" || this.title.trim() === "") {
       throw new ValidationError("Title is required.");
@@ -86,8 +91,10 @@ export class Product {
     if (!Number.isInteger(this.stock) || this.stock < 0) {
       throw new ValidationError("Stock must be a whole number, 0 or more.");
     }
-    if (typeof this.isApproved !== "boolean") {
-      throw new ValidationError("Approval status must be true or false.");
+    if (!PRODUCT_STATUSES.includes(this.status)) {
+      throw new ValidationError(
+        "Product status must be pending, approved, or rejected.",
+      );
     }
   }
 
@@ -97,6 +104,7 @@ export class Product {
       if (EDITABLE.includes(key)) obj[key] = updates[key];
     return obj;
   }
+
   update(changes) {
     const allowed = this.toUpdatePayload(changes);
 
@@ -108,18 +116,19 @@ export class Product {
     this.stock = allowed.stock ?? this.stock;
     this.validate();
   }
+
   approve(admin) {
     if (admin?.role !== "admin") {
       throw new ValidationError("Only an admin can approve products.");
     }
-    this.isApproved = true;
+    this.status = PRODUCT_STATUS.APPROVED;
   }
 
   reject(admin) {
     if (admin?.role !== "admin") {
       throw new ValidationError("Only an admin can reject products.");
     }
-    this.isApproved = false;
+    this.status = PRODUCT_STATUS.REJECTED;
   }
 
   getCreatePayload() {
