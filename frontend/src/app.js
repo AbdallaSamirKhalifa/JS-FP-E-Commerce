@@ -30,6 +30,11 @@ function toggleMenu() {
   if (!menu) return;
 
   menu.classList.toggle("hidden");
+
+  document.body.classList.toggle(
+    "overflow-hidden",
+    !menu.classList.contains("hidden"),
+  );
 }
 
 function closeMenu() {
@@ -37,6 +42,7 @@ function closeMenu() {
   if (!menu) return;
 
   menu.classList.add("hidden");
+  document.body.classList.remove("overflow-hidden");
 }
 
 function viewerKey(viewer) {
@@ -134,6 +140,10 @@ export function startApp() {
   document.addEventListener("app:refresh", refreshShell);
 
   window.addEventListener("hashchange", refreshShell);
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 768) closeMenu();
+  });
 
   on(document, "click", "[data-action]", handleAction);
 
