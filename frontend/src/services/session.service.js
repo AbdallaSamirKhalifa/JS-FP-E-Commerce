@@ -2,11 +2,11 @@ import { STORAGE_KEY } from "../config.js";
 import { ValidationError } from "../errors/validation-error.js";
 
 let current = {
-  id: -1,
-  name: "",
-  email: "",
-  role: "",
-  isActive: false,
+  id: 1,
+  name: "Abdullah",
+  email: "abdullah@example.com",
+  role: "user",
+  isActive: true,
   isAdmin: false,
 };
 export const getLoggedInUser = () => {
