@@ -1,39 +1,55 @@
 import { normalizeId } from "../../utils/validation.helper.js";
-import {ValidationError} from "../../errors/validation-error.js";
+import { ValidationError } from "../../errors/validation-error.js";
+
 export class Order {
   #orderId;
   /**
    * The constructor throws an error in case any parameter does not match the required type.
    *
-   *@param {Object} param0
+   * @param {Object} param0
    * @param {number|null} [param0.id=null]
-   * @param {number} param0.productId
    * @param {number} param0.userId
-   * @param {number} param0.quantity Greater than zero
+   * @param {Array<{productId: number, quantity: number}>} param0.items
    * @param {number} param0.totalAmount Greater than zero
    */
-  constructor({ id = null, productId, userId, quantity, totalAmount } = {}) {
+  constructor({ id = null, userId, items = [], totalAmount } = {}) {
     this.#orderId = id === null ? null : normalizeId(id);
-    this.productId = normalizeId(productId);
     this.userId = normalizeId(userId);
-    this.quantity = quantity;
+    this.items = items.map((item) => ({
+      productId: normalizeId(item.productId),
+      quantity: item.quantity,
+    }));
     this.totalAmount = totalAmount;
     this.validate();
   }
 
   set id(ordId) {
-    this.#orderId = ordId;
+    this.#orderId = normalizeId(ordId);
   }
   get id() {
     return this.#orderId;
   }
 
   validate() {
-    if (!Number.isInteger(this.quantity) || this.quantity <= 0) {
+    if (!Array.isArray(this.items) || this.items.length === 0) {
+      throw new ValidationError("Order must contain at least one product.");
+    }
+
+    for (const item of this.items) {
+      if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
+        throw new ValidationError(
+          "Quantity must be a whole number greater than 0.",
+        );
+      }
+    }
+
+    const productIds = this.items.map((item) => item.productId);
+    if (new Set(productIds).size !== productIds.length) {
       throw new ValidationError(
-        "Quantity must be a whole number greater than 0.",
+        "Each product can appear only once in an order.",
       );
     }
+
     if (
       typeof this.totalAmount !== "number" ||
       !Number.isFinite(this.totalAmount) ||
@@ -47,22 +63,40 @@ export class Order {
     return { ...this };
   }
 
-  static createFrom({ product, userId, quantity } = {}) {
-    if (!product) throw new ValidationError("Product is required.");
-    if (!Number.isInteger(quantity) || quantity <= 0) {
-      throw new ValidationError(
-        "Quantity must be a whole number greater than 0.",
-      );
+  static createFrom({ items = [], userId } = {}) {
+    if (!Array.isArray(items) || items.length === 0) {
+      throw new ValidationError("Order must contain at least one product.");
     }
-    if (quantity > product.stock) {
-      throw new ValidationError(`Only ${product.stock} item(s) left in stock.`);
-    }
-    return new Order({
-      productId: product.id,
-      userId,
-      quantity,
-      totalAmount: product.price * quantity,
+
+    const seenIds = [];
+    let totalAmount = 0;
+
+    const orderItems = items.map(({ product, quantity }) => {
+      if (!product) throw new ValidationError("Product is required.");
+
+      if (!Number.isInteger(quantity) || quantity <= 0) {
+        throw new ValidationError(
+          "Quantity must be a whole number greater than 0.",
+        );
+      }
+      if (quantity > product.stock) {
+        throw new ValidationError(
+          `Only ${product.stock} item(s) left in stock for ${product.title}.`,
+        );
+      }
+      if (seenIds.includes(product.id)) {
+        throw new ValidationError(
+          "Each product can appear only once in an order.",
+        );
+      }
+
+      seenIds.push(product.id);
+      totalAmount += product.price * quantity;
+
+      return { productId: product.id, quantity };
     });
+
+    return new Order({ userId, items: orderItems, totalAmount });
   }
 
   static fromPayload(payload) {
