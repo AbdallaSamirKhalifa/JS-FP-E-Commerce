@@ -1,14 +1,10 @@
-// application entrypoint
-import * as service from "./services/user.service.js";
-console.log("Testing");
+// The only job of this file: start the app. Nothing else belongs here.
+import "./styles.css";
+import { startApp } from "./app.js";
 
-(async () => {
-  // let x = await service.activateUser(1);
-  // let all = await service.getAllUsers();
-  // console.log(all);
-  // all = await service.getUserByEmail("admin@example.com");
-  // console.log(all);
-  // all = await service.getUserById(1);
-  // console.log({ ...all });
-})();
-if (module.hot) module.hot.accept();
+startApp();
+
+// Parcel's hot reload: keep the page alive while you edit.
+if (module.hot) {
+  module.hot.accept();
+}

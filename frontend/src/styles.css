@@ -3,3 +3,9 @@
 @theme {
   --color-brand: #da373d;
 }
+
+/* Used by every dialog in the project (forms, delete confirmations). */
+dialog::backdrop {
+  background-color: rgb(17 24 39 / 0.45);
+  backdrop-filter: blur(4px);
+}

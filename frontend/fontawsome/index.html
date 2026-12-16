@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- wow css  -->
+    <link rel="stylesheet" href="css/wow.min.css">
+    <!-- animate css  -->
+
+
+<!-- font -->
+   <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&family=Oswald:wght@200..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet"> -->
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <!-- Container wrapper -->
+        <div class="container-fluid">
+            <!-- Toggle button -->
+            <button data-mdb-collapse-init class="navbar-toggler" type="button"
+                data-mdb-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Collapsible wrapper -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <!-- Navbar brand -->
+                <a class="navbar-brand mt-2 mt-lg-0" href="#">
+                    <img src="https://mdbcdn.b-cdn.net/img/logo/mdb-transaprent-noshadows.webp" height="15"
+                        alt="MDB Logo" loading="lazy" />
+                </a>
+                <!-- Left links -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Projects</a>
+                    </li>
+                </ul>
+                <!-- Left links -->
+            </div>
+            <!-- Collapsible wrapper -->
+
+            <!-- Right elements -->
+            <div class="d-flex align-items-center">
+                <!-- Icon -->
+                <a class="text-reset me-3" href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <a data-mdb-dropdown-init class="text-reset me-3 dropdown-toggle hidden-arrow" href="#"
+                        id="navbarDropdownMenuLink" role="button" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge rounded-pill badge-notification bg-danger">1</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+                        <li>
+                            <a class="dropdown-item" href="#">Some news</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Another news</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Something else here</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Avatar -->
+                <div class="dropdown">
+                    <a data-mdb-dropdown-init class="dropdown-toggle d-flex align-items-center hidden-arrow" href="#"
+                        id="navbarDropdownMenuAvatar" role="button" aria-expanded="false">
+                        <img src="https://mdbcdn.b-cdn.net/img/new/avatars/2.webp" class="rounded-circle" height="25"
+                            alt="Black and White Portrait of a Man" loading="lazy" />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuAvatar">
+                        <li>
+                            <a class="dropdown-item" href="#">My profile</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Settings</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Right elements -->
+        </div>
+        <!-- Container wrapper -->
+    </nav>
+    <!-- Navbar -->
+
+
+    <!-- start header home section -->
+    <header>
+        <!-- Intro settings -->
+        <style>
+            /* Default height for small devices */
+            #intro-example {
+                height: 400px;
+            }
+
+            /* Height for devices larger than 992px */
+            @media (min-width: 992px) {
+                #intro-example {
+                    height: 600px;
+                }
+            }
+        </style>
+
+
+        <!-- Background image -->
+        <div id="intro-example" class="p-5 text-center bg-image"
+            style="background-image: url('https://mdbcdn.b-cdn.net/img/new/slides/041.webp');">
+            <div class="mask" style="background-color: rgba(0, 0, 0, 0.7);">
+                <div class="d-flex justify-content-center align-items-center h-100">
+                    <div class="text-white">
+                        <h1 class="mb-3">Learn Bootstrap 5 with MDB</h1>
+                        <h5 class="mb-4">Best & free guide of responsive web design</h5>
+                        <a data-mdb-ripple-init class="btn btn-outline-light btn-lg m-2"
+                            href="https://www.youtube.com/watch?v=c9B4TPnak1A" role="button" rel="nofollow"
+                            target="_blank">Start tutorial</a>
+                        <a data-mdb-ripple-init class="btn btn-outline-light btn-lg m-2"
+                            href="https://mdbootstrap.com/docs/standard/" target="_blank" role="button">Download MDB UI
+                            KIT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Background image -->
+    </header>
+    <!-- end header home section -->
+
+
+    <div class="container my-5">
+        <div class="row">
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://mdbcdn.b-cdn.net/img/new/standard/nature/184.webp" class="card-img-top"
+                        alt="Fissure in Sandstone" />
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
+                            the card's content.</p>
+                        <a href="#!" class="btn btn-primary" data-mdb-ripple-init>Button</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://mdbcdn.b-cdn.net/img/new/standard/nature/184.webp" class="card-img-top"
+                        alt="Fissure in Sandstone" />
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
+                            the card's content.</p>
+                        <a href="#!" class="btn btn-primary" data-mdb-ripple-init>Button</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://mdbcdn.b-cdn.net/img/new/standard/nature/184.webp" class="card-img-top"
+                        alt="Fissure in Sandstone" />
+                    <div class="card-body">
+                        <h5 class="card-title">Card title</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of
+                            the card's content.</p>
+                        <a href="#!" class="btn btn-primary" data-mdb-ripple-init>Button</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- start footer home section -->
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start bg-dark text-light">
+        <!-- Section: Social media -->
+        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+            <!-- Left -->
+            <div class="me-5 d-none d-lg-block">
+                <span>Get connected with us on social networks:</span>
+            </div>
+            <!-- Left -->
+
+            <!-- Right -->
+            <div>
+                <a href="https://www.facebook.com/" target="_blank" class="me-4 text-reset">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-google"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="" class="me-4 text-reset">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <!-- Right -->
+        </section>
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section class="">
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            <i class="fas fa-gem me-3"></i>Depi
+                        </h6>
+                        <p>
+                            Here you can use rows and columns to organize your footer content. Lorem ipsum
+                            dolor sit amet, consectetur adipisicing elit.
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Products
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Angular</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">React</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Vue</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Laravel</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Useful links
+                        </h6>
+                        <p>
+                            <a href="#!" class="text-reset">Pricing</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Settings</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Orders</a>
+                        </p>
+                        <p>
+                            <a href="#!" class="text-reset">Help</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+                        <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i>
+                            info@example.com
+                        </p>
+                        <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
+                        <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+        <!-- Copyright -->
+        <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+            © 2025 Copyright:
+            <a class="text-reset fw-bold" href="https://mdbootstrap.com/">MDBootstrap.com</a>
+        </div>
+        <!-- Copyright -->
+    </footer>
+    <!-- Footer -->
+
+    <!-- end footer home section -->
+
+
+
+
+
+<a href="https://www.facebook.com/?locale=ar_AR"  target="_blank"><i class="fa-brands fa-facebook fa-xl icon" style="color: #63E6BE;"></i></a>
+
+
+
+<p class="font">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi nesciunt illum iure sed velit ullam quae aliquid beatae officia quod provident saepe, ipsam expedita ipsa sequi totam a debitis? Ullam aperiam sit perferendis! Nemo aliquid numquam consectetur porro asperiores, veniam temporibus obcaecati ea dolor ab non eaque earum praesentium sequi illum ipsam nisi, accusamus dignissimos aut explicabo eveniet! Harum ipsum sunt placeat rerum modi expedita sapiente culpa minima, laboriosam et doloremque? Cupiditate, enim est vel esse provident voluptates ut ratione labore, temporibus quibusdam natus eveniet ab delectus similique accusantium corporis molestiae aliquid dolore voluptatum odit! Quidem totam qui ducimus, nulla vitae, fugit quisquam impedit eveniet nihil, molestiae non sint? Unde deserunt iste soluta illum, reprehenderit assumenda illo quod error neque sed, recusandae, similique saepe! Exercitationem reprehenderit delectus dicta dolore neque facere ratione aliquam laudantium quasi tempora assumenda aperiam natus itaque rem labore totam, nobis veniam ut molestiae aut accusantium voluptatibus consectetur maxime. Nam velit veritatis aut neque autem architecto quo vero maiores, deleniti repudiandae, mollitia eligendi, similique fuga magni voluptatem. Voluptatum quia omnis harum adipisci aperiam, recusandae quaerat quisquam exercitationem tenetur tempora saepe amet sequi cum alias! Esse, unde. Maxime quibusdam id necessitatibus temporibus quae corporis praesentium porro quo eaque labore. Adipisci ex magni quo mollitia fugiat totam officia commodi, similique iste repellat quia unde voluptas atque eos neque itaque rem minima quae recusandae maxime ratione doloribus hic fugit. Nesciunt, laborum odit in quaerat inventore similique, eos, fugit commodi ipsa numquam voluptatibus aspernatur dolor? Accusamus iste veniam tenetur, consequatur dolorum quis quo natus nam dicta voluptatibus, labore alias esse facere, vel omnis magnam autem modi optio aliquam id dolorem ipsum. Maiores eius ad ipsa labore, distinctio, tenetur delectus temporibus nisi asperiores corrupti rem, libero dicta vero. Aperiam commodi animi saepe quos dolor sed, sequi, autem eos tenetur tempore cupiditate sint asperiores. Et voluptatibus culpa accusantium placeat eos exercitationem porro quae vero perferendis laboriosam, alias quo odio distinctio eius, ut consectetur aperiam? Atque cumque praesentium libero illo labore esse repudiandae hic tempora, reiciendis eum, quaerat non veniam sint quia itaque deleniti illum quos nulla inventore veritatis error asperiores incidunt. Fugiat, quod, hic distinctio nulla earum voluptate nesciunt officia eos nisi atque, obcaecati facere aut animi provident? Minus, corrupti fugiat modi exercitationem distinctio maiores itaque nobis corporis quibusdam hic explicabo voluptatum culpa consectetur voluptatibus quisquam delectus, amet numquam similique est eligendi impedit qui vel minima? Perspiciatis quibusdam quae doloremque veritatis earum repellat voluptates libero magni natus tempore vitae tempora, ratione quo. Consequatur necessitatibus neque omnis excepturi unde. Voluptas quas tenetur reprehenderit dolore perspiciatis. Iste nulla repellendus soluta, magni numquam distinctio similique explicabo reiciendis illo velit illum amet ad, neque nobis ex. Harum beatae debitis labore, laudantium pariatur commodi ut inventore magnam perspiciatis facilis. Doloribus corporis consequatur iusto possimus deleniti totam molestias quos perferendis architecto dicta dolores cum, nisi at maxime omnis reiciendis assumenda, sint ipsa debitis numquam rem nostrum provident quisquam. Architecto corporis doloremque asperiores autem praesentium dolorem ratione voluptatum exercitationem natus at nesciunt, obcaecati voluptates dolore illo eos quam nemo officia tenetur est illum eum debitis? Voluptatum voluptas sequi at ut. Provident repellat velit quas, quos optio nobis voluptatum sapiente asperiores quisquam fugit molestias dignissimos distinctio numquam veniam facilis in adipisci mollitia, aut, iste nulla laudantium. Eum tempore consectetur nihil nam laudantium ab commodi obcaecati debitis fuga error alias totam, quaerat animi cupiditate qui tempora dolorum ratione magni delectus laboriosam neque aperiam veniam culpa odio. Vitae, natus? Fugiat esse cum animi porro recusandae architecto nesciunt saepe error accusantium, tempora quas dicta. Sequi, molestias voluptatem possimus earum architecto sed minima ab saepe optio voluptate labore inventore ducimus, repellendus porro a fugiat. Dolores vero explicabo porro eveniet, temporibus libero cupiditate est eligendi vitae cumque eius rem laboriosam modi, quo id, labore neque beatae? Iure voluptate ut animi laboriosam quisquam enim impedit? Quas, placeat. Mollitia molestiae possimus cum laborum, veritatis assumenda quas dignissimos rem labore doloribus, error animi sunt amet aspernatur alias consectetur minima ratione, quidem beatae voluptatum officia quis? Sequi error possimus mollitia omnis, voluptatum quos, ipsum veniam a dicta repudiandae accusamus pariatur in ea vel harum. Distinctio, beatae tempore id quidem error magni nam doloremque facere cum exercitationem aperiam fuga, sunt aut hic odit provident a quas architecto quaerat? Optio eum cumque sapiente debitis tempora! Inventore, est. Pariatur eligendi quia laborum ex cupiditate! Doloremque, totam deleniti ipsam mollitia id quos! A, impedit? Enim perspiciatis assumenda asperiores aperiam necessitatibus itaque et similique voluptas debitis laboriosam aliquam, sequi repellendus neque ex sapiente laudantium qui consequatur reprehenderit dolore dolor. Ullam officia odit vero dolores nulla qui, aut natus minus distinctio aliquid deleniti, quam sed ipsa nihil labore voluptatem. Cum eligendi asperiores eos praesentium mollitia qui, distinctio sit animi accusamus, molestiae odit velit ratione, voluptas incidunt. Repudiandae rerum deserunt, quidem, obcaecati, qui modi aut dignissimos corrupti incidunt dolores facere perferendis quam eum ratione? Eos, recusandae? Nobis est consectetur quibusdam, laborum magni aliquam pariatur ad labore, inventore quam voluptatem eligendi quia officia fuga, dolor voluptas itaque. Possimus obcaecati deleniti voluptatum debitis facilis incidunt illo nulla praesentium non et eveniet quam consequatur sapiente animi illum ea repellendus vel, voluptatibus excepturi alias corrupti corporis. Dolorum dolorem earum maiores fugit hic id maxime, dignissimos consequuntur sed mollitia modi. Maiores eveniet magni placeat nisi quo odio, impedit dolor perferendis atque velit, iste quidem voluptatibus praesentium accusantium rerum earum blanditiis amet incidunt ex itaque. Quia enim corporis nihil, ut officia excepturi facere architecto quidem, suscipit, ipsam perferendis saepe quibusdam distinctio commodi dolor unde. Soluta excepturi, adipisci delectus omnis eaque nesciunt velit amet sapiente distinctio blanditiis non error veniam ea quos in. Totam rerum soluta similique repellat quos? Qui ut voluptatem ad explicabo! Beatae consequuntur vitae quisquam labore accusantium. Aliquid saepe libero debitis repellendus iusto, mollitia tempore ipsum nam, sint animi recusandae vel accusamus consequatur? Cupiditate neque odio est obcaecati quam provident! Eaque, modi. Non maxime perferendis consequuntur quo eaque doloribus expedita natus! Iste velit impedit mollitia, nostrum earum laudantium maiores amet ipsam alias quae exercitationem neque quas. Cumque odio quibusdam pariatur. Minus praesentium voluptatum temporibus veritatis porro consectetur velit omnis aliquam mollitia.</p>
+<h2 class="wow fadeInLeft ahmed">Lorem ipsum dolor sit amet consectetur adipisicing.</h2>
+
+
+
+    <!-- wow js  -->
+    <script src="js/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <!-- wow js  -->
+    <!-- fontawsome js  -->
+    <script src="js/all.min.js"></script>
+    <!-- jquery js  -->
+    <script src="js/jquery.slim.min.js"></script>
+    <!-- popper js  -->
+    <script src="js/popper.min.js"></script>
+    <!-- Bootstrap  js  -->
+    <script src="js/bootstrap.min.js"></script>
+    <!-- mdbootstrap js  -->
+    <script src="js/mdb.min.js"></script>
+    <!-- main js  -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
