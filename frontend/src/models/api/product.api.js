@@ -8,6 +8,21 @@ const ENDPOINT = `${API_URL}/products`;
 export const getProductById = async (id, headers) =>
   await AJAX(`${ENDPOINT}/${normalizeId(id)}`, { headers });
 
+//any
+export const getProductsByIds = async (ids = [], headers) => {
+  const normalizedIds = [];
+  for (const id of ids) {
+    normalizedIds.push(normalizeId(id));
+  }
+  if (normalizedIds.length === 0) return [];
+
+  const query = getParameterString({
+    id: normalizedIds,
+    status: PRODUCT_STATUS.APPROVED,
+  });
+  return await AJAX(`${ENDPOINT}?${query}`, { headers });
+};
+
 //user|admin
 export const createProduct = async (payload, headers) =>
   await AJAX(`${ENDPOINT}`, { method: "POST", headers, data: payload });

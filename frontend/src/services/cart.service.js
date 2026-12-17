@@ -109,7 +109,7 @@ function findItemIndex(items, productId) {
 /**
  * Returns a copy of the current cart items.
  *
- * Role: public read API used by checkout, the cart drawer, and count/subtotal helpers.
+ * Role: public read API used by checkout, the cart drawer, and count/total helpers.
  *
  * @returns {Array<{productId: number, title: string, price: number, image: string, stock: number, quantity: number}>} Cart items.
  */
@@ -208,30 +208,113 @@ export function clearCart() {
 }
 
 /**
- * Number of products in the cart
+ * Number of product items in the cart.
  *
- * Role: value shown in the navbar cart badge.
+ * Role: value shown in the navbar cart badge and cart drawer heading.
+ * Counts cart lines, not the sum of quantities.
  *
- * @returns {number} Total number of items in the cart.
+ * @param {Array<Object>|null} [items=null] Already-read cart items to avoid a second storage read.
+ * @returns {number} Number of cart lines.
  */
-export function getCartCount() {
-  const items = readCart();
-
-  return items.length;
+export function getCartCount(items = null) {
+  const list = Array.isArray(items) ? items : readCart();
+  return list.length;
 }
 
 /**
- * Calculates the cart subtotal before delivery/taxes.
+ * Calculates the cart total.
  *
  * Role: shared price calculation for the cart drawer and checkout summary.
  *
- * @returns {number} Sum of price * quantity, rounded to 2 decimals.
+ * @param {Array<Object>|null} [items=null] Already-read cart items to avoid a second storage read.
+ * @returns {number} Sum of price * quantity.
  */
-export function getSubtotal() {
-  const items = readCart();
+export function getTotal(items = null) {
+  const list = Array.isArray(items) ? items : readCart();
   let total = 0;
-  for (const item of items) {
+  list.forEach(function (item) {
     total += item.price * item.quantity;
+  });
+  return total;
+}
+
+/**
+ * Refreshes the stored cart from freshly loaded products.
+ *
+ * Role: checkout helper. Updates each line's display snapshot (title, price,
+ * image, stock), clamps quantities that exceed the fresh stock, and removes
+ * lines whose product is missing/unapproved/deleted or has no stock left.
+ * Writes the cart to storage once and logs invalid product ids.
+ *
+ * @param {Array<Object>} [products=[]] Fresh approved products.
+ * @returns {{items: Array<Object>, updated: boolean, problem: string}} Updated items plus whether a problem changed the cart and its message.
+ */
+export function syncCart(products = []) {
+  const items = readCart();
+  const productsById = new Map();
+
+  products.forEach(function (product) {
+    if (!product) return;
+    try {
+      productsById.set(normalizeId(product.id), product);
+    } catch (error) {
+      console.error("Invalid product id in syncCart.", error);
+    }
+  });
+
+  const keptItems = [];
+  const removedTitles = [];
+  const problems = [];
+  let updated = false;
+
+  items.forEach(function (item) {
+    const fresh = productsById.get(item.productId);
+    const freshStock = fresh ? Number(fresh.stock) : 0;
+
+    if (
+      !fresh ||
+      fresh.isDeleted ||
+      !Number.isFinite(freshStock) ||
+      freshStock <= 0
+    ) {
+      removedTitles.push(item.title || `Product #${item.productId}`);
+      updated = true;
+      return;
+    }
+
+    if (typeof fresh.title === "string" && fresh.title) {
+      item.title = fresh.title;
+    }
+    const freshPrice = Number(fresh.price);
+    if (Number.isFinite(freshPrice) && freshPrice > 0) {
+      item.price = freshPrice;
+    }
+    if (typeof fresh.image === "string" && fresh.image) {
+      item.image = fresh.image;
+    }
+    item.stock = freshStock;
+
+    if (item.quantity > item.stock) {
+      problems.push(
+        `Only ${item.stock} item(s) left in stock for ${item.title}. Your cart was updated.`,
+      );
+      item.quantity = item.stock;
+      updated = true;
+    }
+
+    keptItems.push(item);
+  });
+
+  if (removedTitles.length > 0) {
+    problems.unshift(
+      `Unavailable items were removed from your cart: ${removedTitles.join(", ")}.`,
+    );
   }
-  return Math.round(total * 100) / 100;
+
+  writeStorage(CART_KEY, keptItems);
+  return {
+    items: keptItems,
+    updated: updated,
+    problem: problems.join(" "),
+  };
 }
