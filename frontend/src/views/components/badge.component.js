@@ -27,5 +27,5 @@ export function badgeTemplate({
 } = {}) {
   const colors = TONES[tone] || TONES.neutral;
 
-  return `<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${colors} ${styling}">${escapeHTML(label)}</span>`;
+  return `<span class="inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${colors} ${styling}">${escapeHTML(label)}</span>`;
 }

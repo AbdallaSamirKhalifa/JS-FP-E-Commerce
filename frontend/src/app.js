@@ -5,6 +5,7 @@ import {
   getSession,
   isLoggedIn,
 } from "./services/session.service.js";
+import { getCartCount } from "./services/cart.service.js";
 import {
   isActive,
   layoutTemplate,
@@ -19,10 +20,6 @@ function currentViewer() {
     return session;
   }
   return null;
-}
-
-function currentCartCount() {
-  return 0;
 }
 
 function toggleMenu() {
@@ -86,7 +83,7 @@ export function refreshShell() {
   if (!header) return;
 
   const viewer = currentViewer();
-  const cartCount = currentCartCount();
+  const cartCount = getCartCount();
   const activePath = getPathName();
   const key = viewerKey(viewer);
 
@@ -133,7 +130,7 @@ export function startApp() {
   }
 
   const viewer = currentViewer();
-  root.innerHTML = layoutTemplate(viewer, currentCartCount(), getPathName());
+  root.innerHTML = layoutTemplate(viewer, getCartCount(), getPathName());
 
   $("#site-header").dataset.viewerKey = viewerKey(viewer);
 

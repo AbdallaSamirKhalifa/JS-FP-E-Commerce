@@ -64,7 +64,7 @@ export function messageCardTemplate({
   }
 
   return `
-    <section class="mx-auto max-w-xl py-16">
+    <section class="mx-auto w-full max-w-xl py-16">
       <div class="rounded-xl border px-6 py-10 text-center ${colors.card}">
         <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full ${colors.icon}">
           <i class="fa-solid ${icon} text-xl" aria-hidden="true"></i>

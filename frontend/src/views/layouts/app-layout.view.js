@@ -195,7 +195,7 @@ export function layoutTemplate(viewer, cartCount, activePath) {
         ${headerTemplate(viewer, cartCount, activePath)}
       </header>
 
-      <main id="app" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8"></main>
+      <main id="app" class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8"></main>
 
       <footer
         class="border-t border-gray-200 bg-gray-50 py-6 text-center text-xs text-gray-600"
