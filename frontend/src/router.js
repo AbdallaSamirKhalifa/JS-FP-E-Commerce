@@ -1,12 +1,17 @@
 import { getPathName, getQuery, splitPath } from "./utils/navigation.helper.js";
 import { showCatalog } from "./controllers/catalog.controller.js";
+import { showLogin } from "./controllers/login.controller.js";
 import { showProductDetail } from "./controllers/product-detail.controller.js";
+import { showRegister } from "./controllers/register.controller.js";
+import { guestOnly } from "./controllers/guards.js";
 import { messageCardTemplate } from "./views/components/message-card.component.js";
+import { $ } from "./utils/dom.helper.js";
 
-// Route table: each key is a hash path pattern; `:name` segments become params.
 const routes = {
-  "/": showCatalog,
-  "/products/:id": showProductDetail,
+  "/": { page: showCatalog },
+  "/products/:id": { page: showProductDetail },
+  "/login": { page: showLogin, guard: guestOnly },
+  "/register": { page: showRegister, guard: guestOnly },
 };
 
 /**
@@ -16,32 +21,25 @@ const routes = {
  * (`/products/:id`) without adding a routing library.
  *
  * @param {string} pathname Current path without query, e.g. `"/products/3"`.
- * @returns {{page: Function, params: Object}|null} Matched route, or null for unknown paths.
+ * @returns {{page: Function, guard?: Function, params: Object}|null} Matched route, or null for unknown paths.
  */
 function matchRoute(pathname) {
   const pathSegments = splitPath(pathname);
 
-  for (const routePath of Object.keys(routes)) {
-    const routeSegments = splitPath(routePath);
-    if (routeSegments.length !== pathSegments.length) continue;
+  for (const [path, route] of Object.entries(routes)) {
+    const ourRoutes = splitPath(path);
+    if (ourRoutes.length !== pathSegments.length) continue;
 
     const params = {};
-    let matched = true;
-
-    for (let i = 0; i < routeSegments.length; i++) {
-      const routeSegment = routeSegments[i];
-      const pathSegment = pathSegments[i];
-
-      if (routeSegment.startsWith(":")) {
-        params[routeSegment.slice(1)] = pathSegment;
-      } else if (routeSegment !== pathSegment) {
-        matched = false;
-        break;
+    const match = ourRoutes.every((segment, index) => {
+      if (segment.startsWith(":")) {
+        params[segment.slice(1)] = pathSegments[index];
+        return true;
       }
-    }
-
-    if (matched) {
-      return { page: routes[routePath], params: params };
+      return segment === pathSegments[index];
+    });
+    if (match) {
+      return { page: route.page, guard: route.guard, params: params };
     }
   }
 
@@ -49,16 +47,17 @@ function matchRoute(pathname) {
 }
 
 /**
- * Handles the current hash route: matches it and calls its page function.
+ * Handles the current hash route: matches it, runs its guard, then calls its page.
  *
  * Role: router listener for initial load and every `hashchange`. Unknown paths
- * show the shared 404 message card.
+ * show the shared 404 message card; a failed guard stops rendering because the
+ * guard has already navigated away.
  *
  * @returns {Promise<void>}
  */
 async function handleRoute() {
   const pathname = getPathName();
-  const outlet = document.querySelector("#app");
+  const outlet = $("#app");
   if (!outlet) return;
 
   const match = matchRoute(pathname);
@@ -72,6 +71,8 @@ async function handleRoute() {
     });
     return;
   }
+
+  if (match.guard && !match.guard()) return;
 
   await match.page({ params: match.params, query: getQuery() });
 }
