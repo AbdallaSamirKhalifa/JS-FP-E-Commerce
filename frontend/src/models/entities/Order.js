@@ -1,4 +1,4 @@
-import { normalizeId } from "../../utils/validation.helper.js";
+import { normalizeId, normalizeItem } from "../../utils/validation.helper.js";
 import { ValidationError } from "../../errors/validation-error.js";
 
 export class Order {
@@ -9,16 +9,13 @@ export class Order {
    * @param {Object} param0
    * @param {number|null} [param0.id=null]
    * @param {number} param0.userId
-   * @param {Array<{productId: number, quantity: number}>} param0.items
+   * @param {Array<{productId: number, quantity: number, title?: string, unitPrice?: number}>} param0.items
    * @param {number} param0.totalAmount Greater than zero
    */
   constructor({ id = null, userId, items = [], totalAmount } = {}) {
     this.#orderId = id === null ? null : normalizeId(id);
     this.userId = normalizeId(userId);
-    this.items = items.map((item) => ({
-      productId: normalizeId(item.productId),
-      quantity: item.quantity,
-    }));
+    this.items = items.map((item) => normalizeItem(item));
     this.totalAmount = totalAmount;
     this.validate();
   }

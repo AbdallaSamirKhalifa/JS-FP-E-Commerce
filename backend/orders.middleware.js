@@ -8,6 +8,8 @@
 //    Creates the order AND lowers every product's stock in one go.
 //    If any item is invalid, nothing is changed. If all items are valid,
 //    all changes are made in memory and written to db.json once.
+//    Each item stores a snapshot (title, unitPrice) from the current product,
+//    and the server always computes totalAmount itself.
 //
 // Loaded by json-server through the "start" script in package.json.
 
@@ -114,7 +116,14 @@ module.exports = function ordersMiddleware(req, res, next) {
         return;
       }
 
-      items.push({ productId, quantity });
+      // Snapshot fields come from the current product; any client-supplied
+      // title/unitPrice is ignored so old orders keep the price that was paid.
+      items.push({
+        productId,
+        title: product.title,
+        unitPrice: product.price,
+        quantity,
+      });
       updates.push({ product, quantity });
       // The server calculates the total itself; never trust the client's price.
       totalAmount += product.price * quantity;

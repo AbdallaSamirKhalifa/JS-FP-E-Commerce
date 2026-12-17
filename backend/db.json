@@ -218,10 +218,14 @@
       "items": [
         {
           "productId": 1,
+          "title": "Smart Watch",
+          "unitPrice": 150,
           "quantity": 1
         },
         {
           "productId": 4,
+          "title": "Ceramic Coffee Mug",
+          "unitPrice": 18,
           "quantity": 2
         }
       ],
@@ -233,6 +237,8 @@
       "items": [
         {
           "productId": 3,
+          "title": "Running Shoes",
+          "unitPrice": 45,
           "quantity": 2
         }
       ],
@@ -244,6 +250,8 @@
       "items": [
         {
           "productId": 4,
+          "title": "Ceramic Coffee Mug",
+          "unitPrice": 18,
           "quantity": 3
         }
       ],
