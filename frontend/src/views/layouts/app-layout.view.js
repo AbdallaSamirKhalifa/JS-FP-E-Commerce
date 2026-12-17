@@ -203,6 +203,9 @@ export function layoutTemplate(viewer, cartCount, activePath) {
         Sahla — ITI JavaScript final project &middot; &copy; 2026
       </footer>
 
+      <div id="cart-root"></div>
+      <div id="dialog-root"></div>
+
       <div
         id="toasts"
         class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"
