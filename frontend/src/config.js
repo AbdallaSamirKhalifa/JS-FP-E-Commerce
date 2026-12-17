@@ -2,6 +2,7 @@
 export const API_URL = "http://localhost:3000";
 export const TIMEOUT_SEC = 10;
 export const STORAGE_KEY = "USER_SESSION";
+export const CART_KEY = "CART";
 
 export const CATEGORIES = [
   { value: "electronics", label: "Electronics" },

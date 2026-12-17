@@ -1,5 +1,10 @@
 import { STORAGE_KEY } from "../config.js";
 import { ValidationError } from "../errors/validation-error.js";
+import {
+  readStorage,
+  writeStorage,
+  removeStorage,
+} from "../utils/storage.helper.js";
 
 let current = {
   id: 1,
@@ -16,7 +21,7 @@ export const getLoggedInUser = () => {
 };
 export const getLoggedInUserId = () => current.id;
 export const getSession = () => {
-  const temp = readStorage();
+  const temp = readStorage(STORAGE_KEY, null);
   if (!temp) return current;
   current = { ...temp };
   return current;
@@ -26,18 +31,10 @@ export const isAdmin = () => current && current.id !== -1 && current.isAdmin;
 export const setSession = (user) => {
   if (user.password)
     throw new ValidationError("User should not contain password");
-  writeToStorage(user);
+  writeStorage(STORAGE_KEY, user);
   current = { ...user };
 };
 export const clearSession = () => {
-  localStorage.removeItem(STORAGE_KEY);
+  removeStorage(STORAGE_KEY);
   current.id = -1;
 };
-function readStorage() {
-  let value = localStorage.getItem(STORAGE_KEY);
-  if (!value) return null;
-  return JSON.parse(value);
-}
-function writeToStorage(user) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-}

@@ -6,6 +6,7 @@ import * as authHelper from "../utils/auth.helper.js";
 import { getProductOrders as getOrders } from "./order.service.js";
 import { UnauthorizedActionError } from "../errors/unauthorized-action.js";
 import { NotFoundError } from "../errors/not-found-error.js";
+import { ApiError } from "../errors/api-error.js";
 import { normalizeId, PRODUCT_STATUS } from "../utils/validation.helper.js";
 import { CATALOG_PAGE_SIZE, SEARCH_SUGGESTION_LIMIT } from "../config.js";
 
@@ -62,8 +63,17 @@ export const getProductById = async (id) => {
   const cached = approvedById.get(normalizeId(id));
   if (cached) return cached.clone();
 
-  let product = await repo.getProductById(id);
-  product = Product.fromPayload(product);
+  let rawProduct;
+  try {
+    rawProduct = await repo.getProductById(id);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      throw new NotFoundError("Product not found");
+    }
+    throw error;
+  }
+
+  const product = Product.fromPayload(rawProduct);
   const viewer = session.isLoggedIn() ? session.getLoggedInUser() : null;
 
   if (!product.isVisibleTo(viewer))
@@ -156,9 +166,9 @@ export const searchApprovedProductsPage = async ({
   const safePage =
     Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
-  const safeLimit = Math.max(
+  const safeLimit = Math.min(
     CATALOG_PAGE_SIZE,
-    Number.isInteger(limit) ? limit : CATALOG_PAGE_SIZE,
+    Number.isInteger(limit) && limit > 1 ? limit : CATALOG_PAGE_SIZE,
   );
 
   const key = catalogCacheKey({
@@ -204,6 +214,59 @@ export const searchApprovedProductsPage = async ({
   });
 
   return toPageResult(products, total, safePage, safeLimit);
+};
+
+/**
+ * Returns a few approved products to show as "You may also like".
+ *
+ * Role: product detail suggestion list. Memory first: same-category products
+ * from `approvedById`, then any other cached products to fill the remaining
+ * slots. Only when the cache still cannot fill the limit does it ask the
+ * server for the same category page; those results are cached by the existing
+ * catalog service for later visits. The current product is never suggested.
+ *
+ * @param {Product|Object} product Current product (needs `id` and `category`).
+ * @param {number} [limit=4] Maximum number of suggestions to return.
+ * @returns {Promise<Product[]>} Suggested approved products.
+ */
+export const getSuggestedProducts = async (product, limit = 4) => {
+  const max = Number.isInteger(limit) && limit > 0 ? limit : 4;
+  if (!product || product.id === null || product.id === undefined) return [];
+
+  const currentId = normalizeId(product.id);
+  const cachedProducts = Array.from(approvedById.values()).filter(
+    (cached) => cached.id !== currentId,
+  );
+
+  const suggestions = [];
+
+  for (const cached of cachedProducts) {
+    if (suggestions.length >= max) break;
+    if (product.id === cached.id) continue;
+
+    suggestions.push(cached);
+  }
+
+  const remaining = max - suggestions.length;
+  if (remaining > 1) {
+    try {
+      const { products } = await searchApprovedProductsPage({
+        category: product.category,
+        page: 1,
+        limit: remaining,
+      });
+
+      for (const candidate of products) {
+        if (suggestions.length >= max) break;
+        if (product.id === candidate.id) continue;
+
+        suggestions.push(candidate);
+      }
+    } catch (error) {
+      console.warn("Could not load suggested products.", error);
+    }
+  }
+  return suggestions;
 };
 
 export const suggestApprovedProducts = (
