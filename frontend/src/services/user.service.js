@@ -7,6 +7,7 @@ import { UnauthorizedError } from "../errors/unauthorized-error.js";
 import { normalizeId, USER_SELF_EDITABLE } from "../utils/validation.helper.js";
 import { UnauthorizedActionError } from "../errors/unauthorized-action.js";
 import { NotFoundError } from "../errors/not-found-error.js";
+import { ValidationError } from "../errors/validation-error.js";
 
 export const getAllUsers = async () => {
   authHelper.authorizeAdmin();
@@ -85,19 +86,43 @@ export const upgradeUserToAdmin = async (userId, changes) => {
   const user = await updateUser(userId, changes);
   return User.fromPayload(user).toSafeJSON();
 };
-//password is not used (intended action)
+/**
+ * Logs in an existing active user with mock auth (password is not verified).
+ *
+ * Role: auth service used by the login controller. Unknown emails and banned
+ * accounts throw `UnauthorizedError`; successful login stores the safe session.
+ *
+ * @param {string} email User email.
+ * @param {string} password Entered password (intentionally unused).
+ * @returns {Promise<Object>} Safe user JSON for the logged-in user.
+ * @throws {UnauthorizedError} When the email is unknown or the account is banned.
+ */
 export const login = async (email, password) => {
   let user = await getUserByEmail(email);
-  if (!user)
-    throw new UnauthorizedError("User is not authenticated (Not found)");
+  if (!user) throw new UnauthorizedError("Email or password is incorrect.");
   user = User.fromPayload(user);
-  if (!user.canLogin()) throw new UnauthorizedError("This account is banned!");
+  if (!user.canLogin()) throw new UnauthorizedError("This account is banned.");
 
   session.setSession(user.toSessionEntity());
   return user.toSafeJSON();
 };
 
+/**
+ * Registers a new active normal user; duplicate emails are rejected.
+ *
+ * Role: auth service used by the register controller. Always forces the
+ * `user` role and active status, then returns the safe created user.
+ *
+ * @param {{name: string, email: string, password: string}} user Registration details.
+ * @returns {Promise<Object>} Safe JSON of the created user.
+ * @throws {ValidationError} When the email is already registered.
+ */
 export const register = async (user) => {
+  const existingUser = await getUserByEmail(user.email);
+  if (existingUser) {
+    throw new ValidationError("Email is already registered.");
+  }
+
   user["role"] = "user";
   user["isActive"] = true;
   const created = await repo.createUser(user);
