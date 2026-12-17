@@ -6,6 +6,7 @@ import {
 } from "../services/product.service.js";
 import { addItem } from "../services/cart.service.js";
 import { on } from "../utils/dom.helper.js";
+import { navigate } from "../utils/navigation.helper.js";
 import { normalizeId } from "../utils/validation.helper.js";
 import { showToast } from "../utils/toast.helper.js";
 import { loadingStateTemplate } from "../views/components/loading-state.component.js";
@@ -208,9 +209,15 @@ on(document, "change", "[data-quantity-input]", function (_event, input) {
   updateStepper(stepper, input.value);
 });
 
-on(document, "click", '[data-action="add-to-cart"]', function () {
-  if (!currentProduct) return;
-
+/**
+ * Reads the current detail-page quantity stepper value.
+ *
+ * Role: shared helper for Add to cart and Buy now so both add the same
+ * selected quantity and normalize out-of-range input through `updateStepper`.
+ *
+ * @returns {number} Selected quantity (at least 1).
+ */
+function readSelectedQuantity() {
   let quantity = 1;
   const stepper = document.querySelector("[data-quantity-stepper]");
   if (stepper) {
@@ -220,10 +227,23 @@ on(document, "click", '[data-action="add-to-cart"]', function () {
       quantity = Number.parseInt(input.value, 10) || 1;
     }
   }
+  return quantity;
+}
 
-  addItem(currentProduct, quantity);
+on(document, "click", '[data-action="add-to-cart"]', function () {
+  if (!currentProduct) return;
+
+  addItem(currentProduct, readSelectedQuantity());
   showToast("Product added to cart.", "success");
   document.dispatchEvent(new Event("app:refresh"));
+});
+
+on(document, "click", '[data-action="buy-now"]', function () {
+  if (!currentProduct) return;
+
+  addItem(currentProduct, readSelectedQuantity());
+  document.dispatchEvent(new Event("app:refresh"));
+  navigate("/checkout");
 });
 
 on(document, "click", '[data-action="retry-product-detail"]', function () {

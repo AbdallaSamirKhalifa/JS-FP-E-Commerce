@@ -53,7 +53,7 @@ export function productDetailTemplate({
     : "";
 
   const actionsHtml = `
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         ${quantityStepperTemplate({
           value: 1,
           min: 1,
@@ -66,6 +66,12 @@ export function productDetailTemplate({
                 ${addDisabledAttr}>
           <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
           Add to cart
+        </button>
+        <button type="button"
+                data-action="buy-now"
+                class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-blue-600 bg-white px-6 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-gray-300 disabled:bg-gray-100 disabled:text-gray-400 sm:w-auto"
+                ${addDisabledAttr}>
+          Buy now
         </button>
       </div>
       ${maxLabel}`;
@@ -84,7 +90,7 @@ export function productDetailTemplate({
     let suggestedSize = suggestedCards.length;
     suggestedHtml = `<section class="border-t border-gray-200 pt-6" data-suggested-products aria-labelledby="suggested-heading">
         <h2 id="suggested-heading" class="text-xl font-bold text-gray-900">You may also like</h2>
-        <div class="mt-4 grid gap-6 justify-items-around sm:grid-cols-${Math.min(suggestedSize, 2)} lg:grid-cols-${Math.min(suggestedSize, 4)}">
+        <div class="mt-4 grid gap-6 justify-items-around sm:grid-cols-2 lg:grid-cols-4">
           ${suggestedCards.join("")}
         </div>
       </section>`;
