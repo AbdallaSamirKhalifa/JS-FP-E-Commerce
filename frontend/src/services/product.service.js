@@ -17,7 +17,8 @@ function updateCachedProduct(product) {
   if (!product) return;
 
   const id = normalizeId(product.id);
-  const isApproved = product.status === PRODUCT_STATUS.APPROVED;
+  const isApproved =
+    product.status === PRODUCT_STATUS.APPROVED && !product.isDeleted;
 
   if (isApproved) approvedById.set(id, product.clone());
   else approvedById.delete(id);
@@ -39,7 +40,7 @@ function updateCachedProduct(product) {
 
 function rememberApprovedProducts(products = []) {
   products.forEach((product) => {
-    if (product.status === PRODUCT_STATUS.APPROVED) {
+    if (product.status === PRODUCT_STATUS.APPROVED && !product.isDeleted) {
       approvedById.set(normalizeId(product.id), product.clone());
     }
   });
@@ -60,8 +61,10 @@ function toPageResult(products, total, page, limit) {
 }
 
 export const getProductById = async (id) => {
-  const cached = approvedById.get(normalizeId(id));
-  if (cached) return cached.clone();
+  const productId = normalizeId(id);
+  const cached = approvedById.get(productId);
+  if (cached && !cached.isDeleted) return cached.clone();
+  if (cached) approvedById.delete(productId);
 
   let rawProduct;
   try {

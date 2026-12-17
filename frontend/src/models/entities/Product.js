@@ -23,6 +23,7 @@ export class Product {
    * @param {number} param0.stock
    * @param {string} param0.image Base64 data URL
    * @param {string} [param0.status="pending"] pending | approved | rejected
+   * @param {boolean} [param0.isDeleted=false] Soft-delete flag; deleted products are hidden from everyone
    */
   constructor({
     id = null,
@@ -34,6 +35,7 @@ export class Product {
     stock = null,
     image = null,
     status = PRODUCT_STATUS.PENDING,
+    isDeleted = false,
   } = {}) {
     this.#id = id === null ? null : normalizeId(id);
     this.title = title;
@@ -44,6 +46,7 @@ export class Product {
     this.price = price;
     this.stock = stock;
     this.status = status;
+    this.isDeleted = isDeleted;
     this.validate();
   }
 
@@ -55,6 +58,7 @@ export class Product {
   }
 
   isVisibleTo(viewer) {
+    if (this.isDeleted) return false;
     if (this.status === PRODUCT_STATUS.APPROVED) return true;
 
     return this.canManage(viewer);
@@ -95,6 +99,9 @@ export class Product {
       throw new ValidationError(
         "Product status must be pending, approved, or rejected.",
       );
+    }
+    if (typeof this.isDeleted !== "boolean") {
+      throw new ValidationError("Deleted flag must be true or false.");
     }
   }
 
