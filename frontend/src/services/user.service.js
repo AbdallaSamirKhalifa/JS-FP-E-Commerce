@@ -30,6 +30,32 @@ export const getUserById = async (userId) => {
   }
 };
 
+/**
+ * Loads safe user data for a list of ids in one batch request.
+ *
+ * Role: seller orders buyer-name lookup. Any logged-in user can call it
+ * (same permission as `getUserById`); passwords are never returned. Duplicate
+ * ids are removed and an empty list returns `[]` without a request.
+ *
+ * @param {Array<number|string>} [ids=[]] User ids to load.
+ * @returns {Promise<Array<Object>>} Safe user JSON objects, in response order.
+ */
+export const getUsersByIds = async (ids = []) => {
+  authHelper.authorizeUser();
+
+  const cleanIds = [];
+  ids.forEach((id) => {
+    const normalized = normalizeId(id);
+    if (!cleanIds.includes(normalized)) cleanIds.push(normalized);
+  });
+
+  if (cleanIds.length === 0) return [];
+
+  const users = await repo.getUsersByIds(cleanIds);
+  if (!Array.isArray(users)) return [];
+  return users.map((user) => User.fromPayload(user).toSafeJSON());
+};
+
 export const getUserByEmail = async (email) => {
   const users = await repo.getUserByEmail(email);
   return users[0] ? User.fromPayload(users[0]).toSafeJSON() : null;

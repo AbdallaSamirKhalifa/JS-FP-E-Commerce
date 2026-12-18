@@ -19,6 +19,7 @@ export const getProductsByIds = async (ids = [], headers) => {
   const query = getParameterString({
     id: normalizedIds,
     status: PRODUCT_STATUS.APPROVED,
+    isDeleted: false,
   });
   return await AJAX(`${ENDPOINT}?${query}`, { headers });
 };
@@ -33,6 +34,23 @@ export const updateProduct = async (id, changes, headers) =>
     headers,
     method: "PATCH",
     data: changes,
+  });
+
+/**
+ * Soft-deletes a product by patching `isDeleted: true` (never an HTTP DELETE).
+ *
+ * Role: product API call used by the seller soft-delete flow and later admin
+ * delete action. The product stays in the database for order history.
+ *
+ * @param {number|string} id Product id to hide.
+ * @param {Object} [headers] Optional request headers.
+ * @returns {Promise<Object>} Updated product payload.
+ */
+export const deleteProduct = async (id, headers) =>
+  await AJAX(`${ENDPOINT}/${normalizeId(id)}`, {
+    method: "PATCH",
+    headers,
+    data: { isDeleted: true },
   });
 
 //admin

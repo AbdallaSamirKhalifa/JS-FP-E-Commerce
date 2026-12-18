@@ -12,6 +12,26 @@ import { CATALOG_PAGE_SIZE, SEARCH_SUGGESTION_LIMIT } from "../config.js";
 
 const approvedById = new Map();
 const catalogPages = new Map();
+const ownProductsBySeller = new Map();
+
+/**
+ * Stores an own product clone in the per-seller in-memory cache.
+ *
+ * Role: internal cache helper for own product reads and mutations. Keyed by
+ * seller id so switching accounts cannot reuse another seller's products;
+ * deleted own products stay cached because sellers can still view their orders.
+ *
+ * @param {Product} product Product entity to remember.
+ * @returns {void}
+ */
+function rememberOwnProduct(product) {
+  let cache = ownProductsBySeller.get(product.sellerId);
+  if (!cache) {
+    cache = new Map();
+    ownProductsBySeller.set(product.sellerId, cache);
+  }
+  cache.set(product.id, product.clone());
+}
 
 function updateCachedProduct(product) {
   if (!product) return;
@@ -108,7 +128,6 @@ export const getProductsByIds = async (ids = []) => {
   if (cleanIds.length === 0) return [];
 
   const rawProducts = await repo.getProductsByIds(cleanIds);
-
   let products = [];
 
   if (Array.isArray(rawProducts))
@@ -128,7 +147,9 @@ export const createProduct = async (payload) => {
   payload["status"] = PRODUCT_STATUS.PENDING;
   let product = new Product(payload);
   product = await repo.createProduct(product);
-  return Product.fromPayload(product);
+  const created = Product.fromPayload(product);
+  rememberOwnProduct(created);
+  return created;
 };
 
 /**
@@ -148,11 +169,46 @@ export const updateProduct = async (prd, changes) => {
       "You are not authorized to perform this action.",
     );
 
+  if (prd.isDeleted)
+    throw new ValidationError("Deleted products cannot be edited.");
+
   prd = prd.clone();
   prd.update(changes);
   const product = await repo.updateProduct(prd.id, prd.getUpdatePayload());
   const updated = Product.fromPayload(product);
   updateCachedProduct(updated);
+  rememberOwnProduct(updated);
+  return updated;
+};
+
+/**
+ * Soft-deletes a seller's own product by patching `isDeleted: true`.
+ *
+ * Role: seller product delete flow (also usable by admins because
+ * `canManage` allows them). Ownership is checked in the service, so a
+ * tampered button id cannot delete someone else's product. Deleted products
+ * stay in the database and in the seller's own list, but leave catalog caches.
+ *
+ * @param {Product} product Product entity selected from the seller's own list.
+ * @returns {Promise<Product>} Updated deleted product.
+ * @throws {ValidationError} When the product argument is not a Product.
+ * @throws {UnauthorizedActionError} When the current user does not own the product.
+ */
+export const deleteProduct = async (product) => {
+  authHelper.authorizeSeller();
+
+  if (!product || !(product instanceof Product))
+    throw new ValidationError("Invalid product.");
+
+  if (!product.canManage(session.getLoggedInUser()))
+    throw new UnauthorizedActionError(
+      "You are not authorized to perform this action.",
+    );
+
+  const deleted = await repo.deleteProduct(product.id);
+  const updated = Product.fromPayload(deleted);
+  updateCachedProduct(updated);
+  rememberOwnProduct(updated);
   return updated;
 };
 
@@ -175,11 +231,15 @@ export const rejectProduct = async (id) => {
 };
 
 export const searchApprovedProducts = async (filters = {}) => {
-  const query = { ...filters, status: PRODUCT_STATUS.APPROVED };
+  const query = {
+    ...filters,
+    status: PRODUCT_STATUS.APPROVED,
+    isDeleted: false,
+  };
 
   const products = await repo.searchProducts(query);
-  const list = products?.map((product) => Product.fromPayload(product));
-  rememberApprovedProducts(list || []);
+  const list = (products || []).map((product) => Product.fromPayload(product));
+  rememberApprovedProducts(list);
   return list;
 };
 
@@ -221,7 +281,7 @@ export const searchApprovedProductsPage = async ({
     );
   }
 
-  const filters = { status: PRODUCT_STATUS.APPROVED };
+  const filters = { status: PRODUCT_STATUS.APPROVED, isDeleted: false };
   if (cleanQ) filters.q = cleanQ;
   if (cleanCategory) filters.category = cleanCategory;
 
@@ -332,12 +392,39 @@ export const searchProductsForAdmin = async (filters = {}) => {
   return products?.map((product) => Product.fromPayload(product));
 };
 
+/**
+ * Returns the logged-in user's own products, including soft-deleted ones.
+ *
+ * Role: single own-products lookup for both the seller list and the product
+ * orders page. Forces `sellerId` to the session user and intentionally sends
+ * no `isDeleted` filter so deleted own products remain visible; every returned
+ * product is remembered in the per-seller cache. When `filters` is `{ id }`
+ * and that product is cached for the current seller, returns the cached clone
+ * array immediately without an API request; a cache miss falls back to the
+ * normal filtered request.
+ *
+ * @param {Object} [filters={}] Optional JSON Server filters such as `{ id }`.
+ * @returns {Promise<Product[]>} Own products as Product entities.
+ */
 export const searchOwnProducts = async (filters = {}) => {
   authHelper.authorizeSeller();
 
-  filters["sellerId"] = session.getLoggedInUserId();
+  const sellerId = session.getLoggedInUserId();
+  const filterKeys = Object.keys(filters);
+  if (filterKeys.length === 1 && filterKeys[0] === "id") {
+    const normalizedId = normalizeId(filters.id);
+    const cached = ownProductsBySeller.get(sellerId);
+    if (cached && cached.has(normalizedId)) {
+      return [cached.get(normalizedId).clone()];
+    }
+    filters["id"] = normalizedId;
+  }
+
+  filters["sellerId"] = sellerId;
   const products = await repo.searchProducts(filters);
-  return products?.map((product) => Product.fromPayload(product));
+  const list = (products || []).map((product) => Product.fromPayload(product));
+  for (const product of list) rememberOwnProduct(product);
+  return list;
 };
 
 export const getProductOrders = async (product) => {
