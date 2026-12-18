@@ -36,7 +36,7 @@
       "name": "Abdullah",
       "email": "abdalla@example.com",
       "password": "user123",
-      "role": "user",
+      "role": "admin",
       "isActive": true,
       "id": 5
     }
@@ -123,7 +123,7 @@
       "sellerId": 3,
       "price": 55,
       "stock": 15,
-      "status": "pending",
+      "status": "approved",
       "isDeleted": false
     },
     {
@@ -135,7 +135,7 @@
       "sellerId": 2,
       "price": 65,
       "stock": 4,
-      "status": "pending",
+      "status": "rejected",
       "isDeleted": false
     },
     {
@@ -267,7 +267,7 @@
       "price": 150,
       "stock": 10,
       "status": "approved",
-      "isDeleted": false,
+      "isDeleted": true,
       "id": 19
     }
   ],
