@@ -2,7 +2,8 @@
   "name": "backend",
   "private": true,
   "scripts": {
-    "start": "json-server --watch db.json --port 3000 --middlewares ./orders.middleware.js"
+    "start": "json-server --watch db.json --port 3000 --middlewares ./orders.middleware.js",
+    "start:prod": "json-server db.json --port 3000 --middlewares ./orders.middleware.js --static ../frontend/dist"
   },
   "dependencies": {
     "json-server": "0.17.4"
