@@ -45,6 +45,18 @@ export const redirectTo = function (path) {
 };
 
 /**
+ * Removes any saved post-login path without navigating.
+ *
+ * Role: used when the login should go to a fixed route (admins always go to
+ * the dashboard) so an old saved redirect cannot fire on a later login.
+ *
+ * @returns {void}
+ */
+export const clearRedirect = function () {
+  sessionStorage.removeItem("REDIRECT_AFTER_LOGIN");
+};
+
+/**
  * Navigates to the saved post-login path and clears it.
  *
  * Role: one-shot redirect used after successful login. Falls back to the home

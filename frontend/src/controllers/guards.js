@@ -20,7 +20,12 @@ import { showToast } from "../utils/toast.helper.js";
  */
 export function guestOnly() {
   if (isLoggedIn()) {
-    navigate("/");
+    // Admins only use the dashboard, so send them there instead of the shop.
+    if (getSession().isAdmin) {
+      navigate("/admin");
+    } else {
+      navigate("/");
+    }
     return false;
   }
   return true;
@@ -52,6 +57,36 @@ export function requireAuth() {
   }
 
   return true;
+}
+
+/**
+ * Allows guests and normal users, but sends a logged-in admin to the dashboard.
+ *
+ * Role: route guard for the public shop routes (`/`, `/products/:id`) because
+ * admin accounts cannot open the shop.
+ *
+ * @returns {boolean} True when the page may render, false when a redirect was triggered.
+ */
+export function shopOnly() {
+  const session = getSession();
+  if (session.id !== -1 && session.isAdmin) {
+    navigate("/admin");
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Requires an active logged-in non-admin user.
+ *
+ * Role: route guard for customer/seller pages (checkout, orders, seller
+ * products). Runs `requireAuth` first, then redirects admins to the dashboard.
+ *
+ * @returns {boolean} True when the page may render, false when a redirect was triggered.
+ */
+export function requireCustomer() {
+  if (!requireAuth()) return false;
+  return shopOnly();
 }
 
 /**

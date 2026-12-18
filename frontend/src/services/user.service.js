@@ -4,7 +4,11 @@ import * as authHelper from "../utils/auth.helper.js";
 import { getUserOrders } from "./order.service.js";
 import * as session from "./session.service.js";
 import { UnauthorizedError } from "../errors/unauthorized-error.js";
-import { normalizeId, USER_SELF_EDITABLE } from "../utils/validation.helper.js";
+import {
+  normalizeId,
+  isSameId,
+  USER_SELF_EDITABLE,
+} from "../utils/validation.helper.js";
 import { UnauthorizedActionError } from "../errors/unauthorized-action.js";
 import { NotFoundError } from "../errors/not-found-error.js";
 import { ValidationError } from "../errors/validation-error.js";
@@ -86,13 +90,19 @@ export const banUser = async (userId) => {
 /**
  * Only user can access this method
  * @returns User with the newly updated Entries
+ * @throws {UnauthorizedActionError} When an admin tries to change their own account.
  */
 export const updateUser = async (userId, changes) => {
   authHelper.authorizeUser();
 
   const isAdmin = session.isAdmin();
+  const targetId = normalizeId(userId);
 
-  if (!isAdmin && normalizeId(userId) !== session.getLoggedInUserId())
+  // Admins manage other accounts only; this keeps them from changing their own role.
+  if (isAdmin && isSameId(targetId, session.getLoggedInUserId()))
+    throw new UnauthorizedActionError("You cannot change your own account.");
+
+  if (!isAdmin && targetId !== session.getLoggedInUserId())
     throw new UnauthorizedActionError(
       "You are not permitted to perform this action.",
     );
@@ -160,6 +170,12 @@ export const register = async (user) => {
 //Admin only
 async function changeUserActivation(userId, isActive) {
   authHelper.authorizeAdmin();
+
+  // Never let an admin ban themselves, or they would be locked out.
+  if (isSameId(userId, session.getLoggedInUserId()))
+    throw new UnauthorizedActionError(
+      "You cannot ban or ban/un-ban your own account.",
+    );
 
   try {
     return await repo.updateUser(userId, { isActive });

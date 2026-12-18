@@ -1,5 +1,6 @@
 import { getPathName, getQuery, splitPath } from "./utils/navigation.helper.js";
 import { showBuyerOrders } from "./controllers/buyer-orders.controller.js";
+import { showAdmin } from "./controllers/admin.controller.js";
 import { showCatalog } from "./controllers/catalog.controller.js";
 import { showCheckout } from "./controllers/checkout.controller.js";
 import { showLogin } from "./controllers/login.controller.js";
@@ -7,19 +8,25 @@ import { showProductDetail } from "./controllers/product-detail.controller.js";
 import { showRegister } from "./controllers/register.controller.js";
 import { showSellerOrders } from "./controllers/seller-orders.controller.js";
 import { showSellerProducts } from "./controllers/seller-products.controller.js";
-import { guestOnly, requireAuth } from "./controllers/guards.js";
+import {
+  guestOnly,
+  requireAdmin,
+  requireCustomer,
+  shopOnly,
+} from "./controllers/guards.js";
 import { messageCardTemplate } from "./views/components/message-card.component.js";
 import { $ } from "./utils/dom.helper.js";
 
 const routes = {
-  "/": { page: showCatalog },
-  "/products/:id": { page: showProductDetail },
+  "/": { page: showCatalog, guard: shopOnly },
+  "/products/:id": { page: showProductDetail, guard: shopOnly },
   "/login": { page: showLogin, guard: guestOnly },
   "/register": { page: showRegister, guard: guestOnly },
-  "/checkout": { page: showCheckout, guard: requireAuth },
-  "/orders": { page: showBuyerOrders, guard: requireAuth },
-  "/seller/products": { page: showSellerProducts, guard: requireAuth },
-  "/seller/orders": { page: showSellerOrders, guard: requireAuth },
+  "/checkout": { page: showCheckout, guard: requireCustomer },
+  "/orders": { page: showBuyerOrders, guard: requireCustomer },
+  "/seller/products": { page: showSellerProducts, guard: requireCustomer },
+  "/seller/orders": { page: showSellerOrders, guard: requireCustomer },
+  "/admin": { page: showAdmin, guard: requireAdmin },
 };
 
 /**

@@ -2,7 +2,11 @@ import { ApiError } from "../errors/api-error.js";
 import { UnauthorizedError } from "../errors/unauthorized-error.js";
 import { login } from "../services/user.service.js";
 import { $, on } from "../utils/dom.helper.js";
-import { consumeRedirect } from "../utils/navigation.helper.js";
+import {
+  clearRedirect,
+  consumeRedirect,
+  navigate,
+} from "../utils/navigation.helper.js";
 import { showToast } from "../utils/toast.helper.js";
 import { EMAIL_RE } from "../utils/validation.helper.js";
 import { loginTemplate } from "../views/pages/login.view.js";
@@ -93,7 +97,12 @@ on(document, "submit", "[data-login-form]", async function (event, form) {
     const user = await login(result.email, result.password);
     showToast(`Welcome back, ${user.name}`, "success");
     document.dispatchEvent(new Event("app:refresh"));
-    consumeRedirect();
+    if (user.isAdmin) {
+      clearRedirect();
+      navigate("/admin");
+    } else {
+      consumeRedirect();
+    }
   } catch (error) {
     let message = "Something went wrong. Please try again.";
     if (error instanceof UnauthorizedError) {

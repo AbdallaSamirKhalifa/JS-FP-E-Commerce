@@ -25,10 +25,7 @@ const LINKS_PER_ROLE = {
   },
 
   admin: {
-    main: [
-      { label: "Shop", href: "/" },
-      { label: "Dashboard", href: "/admin" },
-    ],
+    main: [{ label: "Dashboard", href: "/admin" }],
     account: [
       { label: "Admin", text: true },
       { label: "Log out", action: "logout" },
@@ -94,12 +91,20 @@ function renderLinks(links, viewer, cartCount, activePath, stacked) {
 }
 
 export function navLinksTemplate(viewer, cartCount, activePath) {
-  const groups = LINKS_PER_ROLE[roleOf(viewer)];
+  const role = roleOf(viewer);
+  const groups = LINKS_PER_ROLE[role];
+  const showCart = role !== "admin";
 
   const main = renderLinks(groups.main, viewer, cartCount, activePath, false);
   const account =
     renderLinks(groups.account, viewer, cartCount, activePath, false) +
-    cartButtonTemplate(cartCount, "hidden md:inline-flex items-center", false);
+    (showCart
+      ? cartButtonTemplate(
+          cartCount,
+          "hidden md:inline-flex items-center",
+          false,
+        )
+      : "");
 
   const mobileMain = renderLinks(
     groups.main,
@@ -115,11 +120,13 @@ export function navLinksTemplate(viewer, cartCount, activePath) {
     activePath,
     true,
   );
-  const cartRow = cartButtonTemplate(
-    cartCount,
-    "flex w-full items-center gap-3 py-2 text-left font-semibold",
-    true,
-  );
+  const cartRow = showCart
+    ? cartButtonTemplate(
+        cartCount,
+        "flex w-full items-center gap-3 py-2 text-left font-semibold",
+        true,
+      )
+    : "";
   const mobile =
     mobileMain +
     cartRow +
@@ -131,6 +138,10 @@ export function navLinksTemplate(viewer, cartCount, activePath) {
 
 export function navbarTemplate(viewer, cartCount, activePath) {
   const links = navLinksTemplate(viewer, cartCount, activePath);
+  const showCart = roleOf(viewer) !== "admin";
+  const phoneCart = showCart
+    ? cartButtonTemplate(cartCount, "inline-flex items-center", false)
+    : "";
 
   return `<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
 
@@ -152,7 +163,7 @@ export function navbarTemplate(viewer, cartCount, activePath) {
 
       <!-- phones: cart icon + burger icon on the right -->
       <div class="flex items-center gap-4 text-lg md:hidden">
-        ${cartButtonTemplate(cartCount, "inline-flex items-center", false)}
+        ${phoneCart}
         ${buttonTemplate("open-menu", '<i class="fa-solid fa-bars" aria-hidden="true"></i>', "text-gray-700 transition-colors hover:text-blue-600", "Open menu")}
       </div>
     </div>`;
@@ -198,6 +209,7 @@ export function layoutTemplate(viewer, cartCount, activePath) {
       <main id="app" class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8"></main>
 
       <footer
+        id="site-footer"
         class="border-t border-gray-200 bg-gray-50 py-6 text-center text-xs text-gray-600"
       >
         Sahla — ITI JavaScript final project &middot; &copy; 2026

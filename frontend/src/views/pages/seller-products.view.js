@@ -1,13 +1,12 @@
 import { CATEGORIES } from "../../config.js";
 import { escapeHTML } from "../../utils/dom.helper.js";
 import { formatPrice } from "../../utils/format.helper.js";
-import { PRODUCT_STATUS } from "../../utils/validation.helper.js";
-import { badgeTemplate } from "../components/badge.component.js";
 import { buttonTemplate } from "../components/button.component.js";
 import { dataTableTemplate } from "../components/data-table.component.js";
 import { loadingStateTemplate } from "../components/loading-state.component.js";
 import { messageCardTemplate } from "../components/message-card.component.js";
 import { pageHeaderTemplate } from "../components/page-header.component.js";
+import { productStatusBadgeTemplate } from "../components/product-status-badge.component.js";
 import { productThumbTemplate } from "../components/product-thumb.component.js";
 
 /**
@@ -19,35 +18,7 @@ import { productThumbTemplate } from "../components/product-thumb.component.js";
  * @returns {string} Display label, or the raw value when unknown.
  */
 function categoryLabel(value) {
-  for (const category of CATEGORIES) {
-    if (category.value === value) return category.label;
-  }
-  return value || "—";
-}
-
-/**
- * Renders the product status badge, giving Deleted priority over status.
- *
- * Role: internal seller table cell helper. Soft-deleted products show a
- * `Deleted` badge even if their original status was approved or rejected.
- *
- * @param {Object} product Product entity from the seller list.
- * @returns {string} Badge HTML string.
- */
-function productStatusBadge(product) {
-  if (product.isDeleted) {
-    return badgeTemplate({ label: "Deleted", tone: "danger" });
-  }
-  if (product.status === PRODUCT_STATUS.APPROVED) {
-    return badgeTemplate({ label: "Approved", tone: "success" });
-  }
-  if (product.status === PRODUCT_STATUS.PENDING) {
-    return badgeTemplate({ label: "Pending", tone: "warning" });
-  }
-  if (product.status === PRODUCT_STATUS.REJECTED) {
-    return badgeTemplate({ label: "Rejected", tone: "danger" });
-  }
-  return badgeTemplate({ label: product.status || "Unknown", tone: "neutral" });
+  CATEGORIES.find((category) => category === value) || "-";
 }
 
 /**
@@ -140,7 +111,7 @@ export function sellerProductsTemplate({
     {
       label: "Status",
       render: function (product) {
-        return productStatusBadge(product);
+        return productStatusBadgeTemplate(product);
       },
     },
     {
@@ -208,7 +179,7 @@ export function sellerProductsTemplate({
 
               <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-600">
                 <span>Stock: ${escapeHTML(product.stock)}</span>
-                ${productStatusBadge(product)}
+                ${productStatusBadgeTemplate(product)}
               </div>
 
               <div data-product-id="${escapeHTML(product.id)}" class="mt-3">

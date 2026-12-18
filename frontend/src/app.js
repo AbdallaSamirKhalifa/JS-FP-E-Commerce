@@ -37,17 +37,33 @@ function currentViewer() {
 }
 
 /**
- * Keeps page scroll locked while the mobile menu or cart drawer is open.
+ * Tells whether the admin page's mobile menu is currently shown.
+ *
+ * Role: the admin page (inside `#app`) renders its own left drawer, so the
+ * shell reads its state from the DOM the same way it does for the shop menu.
+ *
+ * @returns {boolean} True while the admin drawer is open.
+ */
+function isAdminMenuOpen() {
+  const menu = $("#admin-mobile-nav");
+  return menu ? !menu.classList.contains("hidden") : false;
+}
+
+/**
+ * Keeps page scroll locked while the mobile menu, admin menu, or cart drawer is open.
  *
  * Role: small shared state sync so closing one overlay never unlocks scroll
- * while the other overlay is still visible.
+ * while another overlay is still visible.
  *
  * @returns {void}
  */
 function syncBodyScroll() {
   const menu = $("#mobile-nav");
   const menuOpen = menu ? !menu.classList.contains("hidden") : false;
-  document.body.classList.toggle("overflow-hidden", menuOpen || cartDrawerOpen);
+  document.body.classList.toggle(
+    "overflow-hidden",
+    menuOpen || isAdminMenuOpen() || cartDrawerOpen,
+  );
 }
 
 function toggleMenu() {
@@ -64,6 +80,61 @@ function closeMenu() {
 
   menu.classList.add("hidden");
   syncBodyScroll();
+}
+
+/**
+ * Opens or closes the admin page's mobile menu and closes the shop menu.
+ *
+ * Role: shell action for the burger button on the admin page (phones only).
+ *
+ * @returns {void}
+ */
+function toggleAdminMenu() {
+  const menu = $("#admin-mobile-nav");
+  if (!menu) return;
+
+  menu.classList.toggle("hidden");
+  syncBodyScroll();
+}
+
+/**
+ * Closes the admin page's mobile menu if it is open.
+ *
+ * Role: shared close path for the overlay, Close button, and route change.
+ *
+ * @returns {void}
+ */
+function closeAdminMenu() {
+  const menu = $("#admin-mobile-nav");
+  if (!menu) return;
+
+  menu.classList.add("hidden");
+  syncBodyScroll();
+}
+
+// Admin pages are a standalone shell: the shop header, footer and cart are hidden.
+const SHOP_APP_CLASSES = "mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8";
+const ADMIN_APP_CLASSES = "flex w-full flex-1 flex-col";
+
+/**
+ * Shows the shop chrome for guests/users and hides it for admins.
+ *
+ * Role: keeps the page shell matching the logged-in role. The admin page
+ * fills the whole screen with its own full-height sidebar, while everyone
+ * else keeps the normal header, footer, and centered page width.
+ *
+ * @param {Object|null} viewer Logged-in session or null for guests.
+ * @returns {void}
+ */
+function applyLayoutMode(viewer) {
+  const adminMode = Boolean(viewer && viewer.isAdmin);
+  const header = $("#site-header");
+  const footer = $("#site-footer");
+  const outlet = $("#app");
+
+  if (header) header.classList.toggle("hidden", adminMode);
+  if (footer) footer.classList.toggle("hidden", adminMode);
+  if (outlet) outlet.className = adminMode ? ADMIN_APP_CLASSES : SHOP_APP_CLASSES;
 }
 
 /**
@@ -100,6 +171,7 @@ function openCart(trigger) {
   lastCartTrigger = trigger || document.activeElement;
   cartDrawerOpen = true;
   closeMenu();
+  closeAdminMenu();
   renderCartDrawer();
   syncBodyScroll();
 
@@ -193,11 +265,14 @@ function updateCartCount(cartCount) {
 
 export function refreshShell() {
   closeMenu();
+  closeAdminMenu();
+
+  const viewer = currentViewer();
+  applyLayoutMode(viewer);
 
   const header = $("#site-header");
   if (!header) return;
 
-  const viewer = currentViewer();
   const cartCount = getCartCount();
   const activePath = getPathName();
   const key = viewerKey(viewer);
@@ -244,12 +319,25 @@ function handleAction(event, element) {
 
   if (action === "open-menu") {
     if (cartDrawerOpen) closeCart(false);
+    closeAdminMenu();
     toggleMenu();
     return;
   }
 
   if (action === "close-menu") {
     closeMenu();
+    return;
+  }
+
+  if (action === "open-admin-menu") {
+    if (cartDrawerOpen) closeCart(false);
+    closeMenu();
+    toggleAdminMenu();
+    return;
+  }
+
+  if (action === "close-admin-menu") {
+    closeAdminMenu();
     return;
   }
 
@@ -287,6 +375,7 @@ export function startApp() {
 
   const viewer = currentViewer();
   root.innerHTML = layoutTemplate(viewer, getCartCount(), getPathName());
+  applyLayoutMode(viewer);
 
   $("#site-header").dataset.viewerKey = viewerKey(viewer);
 
@@ -295,7 +384,10 @@ export function startApp() {
   window.addEventListener("hashchange", handleRouteChange);
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth >= 768) closeMenu();
+    if (window.innerWidth >= 768) {
+      closeMenu();
+      closeAdminMenu();
+    }
   });
 
   on(document, "click", "[data-action]", handleAction);
@@ -308,6 +400,9 @@ export function startApp() {
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && cartDrawerOpen) {
       closeCart();
+    }
+    if (event.key === "Escape" && isAdminMenuOpen()) {
+      closeAdminMenu();
     }
   });
 
