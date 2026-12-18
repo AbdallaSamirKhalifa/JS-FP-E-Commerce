@@ -340,7 +340,7 @@ export const getSuggestedProducts = async (product, limit = 4) => {
     try {
       const { products } = await searchApprovedProductsPage({
         page: 1,
-        limit: remaining + 1,
+        limit: remaining,
       });
 
       for (const candidate of products) {
