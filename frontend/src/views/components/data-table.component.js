@@ -30,6 +30,7 @@ function resolveRowKey(row, rowKey) {
  * @param {string|Function} [options.rowKey="id"] Row key property name or function.
  * @param {Function|null} [options.cardTitle=null] Optional `(row) => string` plain-text mobile card title.
  * @param {Function|null} [options.cardSubtitle=null] Optional `(row) => string` plain-text mobile card subtitle.
+ * @param {Function|null} [options.mobileCard=null] Optional `(row) => string` trusted inner HTML for a custom mobile card body; overrides the default stacked fields.
  * @param {string} [options.styling=""] Extra trusted classes for the desktop wrapper.
  * @returns {string} Responsive table HTML string.
  */
@@ -39,6 +40,7 @@ export function dataTableTemplate({
   rowKey = "id",
   cardTitle = null,
   cardSubtitle = null,
+  mobileCard = null,
   styling = "",
 } = {}) {
   if (!Array.isArray(columns) || columns.length === 0) return "";
@@ -70,6 +72,13 @@ export function dataTableTemplate({
   const mobileCards = [];
   for (const row of rows) {
     const key = resolveRowKey(row, rowKey);
+
+    if (typeof mobileCard === "function") {
+      mobileCards.push(`<article data-row-key="${escapeHTML(key)}" class="rounded-xl border border-gray-200 bg-white p-4">
+        ${mobileCard(row)}
+      </article>`);
+      continue;
+    }
 
     let headerHtml = "";
     const title =

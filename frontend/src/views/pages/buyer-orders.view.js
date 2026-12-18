@@ -3,6 +3,7 @@ import { formatPrice } from "../../utils/format.helper.js";
 import { dataTableTemplate } from "../components/data-table.component.js";
 import { orderItemsTemplate } from "../components/order-items.component.js";
 import { pageHeaderTemplate } from "../components/page-header.component.js";
+import { summaryRowTemplate } from "../components/summary-row.component.js";
 
 /**
  * Renders the buyer "My orders" page.
@@ -47,6 +48,25 @@ export function buyerOrdersTemplate({ orders = [] } = {}) {
         columns: columns,
         rows: orders,
         rowKey: "id",
+        mobileCard: function (order) {
+          return `<div class="flex items-center justify-between gap-3">
+              <h3 class="text-sm font-semibold text-gray-900">
+                Order #${escapeHTML(order.id)}
+              </h3>
+            </div>
+
+            <div class="mt-3">
+              ${orderItemsTemplate({ items: order.items })}
+            </div>
+
+            <div class="mt-3 border-t border-gray-100 pt-3">
+              ${summaryRowTemplate({
+                label: "Total",
+                value: formatPrice(order.totalAmount),
+                emphasis: true,
+              })}
+            </div>`;
+        },
       })}
     </section>`;
 }

@@ -63,7 +63,12 @@ export function closeDialog(dialogEl) {
 }
 
 // Any button with data-action="close-dialog" closes its containing <dialog>.
-on(document, "click", '[data-action="close-dialog"]', function (_event, button) {
-  const dialog = button.closest("dialog");
-  closeDialog(dialog);
-});
+on(
+  document,
+  "click",
+  '[data-action="close-dialog"]',
+  function (_event, button) {
+    const dialog = button.closest("dialog");
+    closeDialog(dialog);
+  },
+);

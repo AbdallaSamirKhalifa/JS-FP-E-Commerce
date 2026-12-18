@@ -12,6 +12,7 @@ import { escapeHTML } from "../../utils/dom.helper.js";
  * @param {string} styling Trusted CSS classes for the button.
  * @param {string} [ariaLabel=""] Accessible label; rendered only when non-empty.
  * @param {"button"|"submit"|"reset"} [type="button"] Native button type.
+ * @param {boolean} [disabled=false] Whether the button starts disabled, e.g. while a request is in flight.
  * @returns {string} Button HTML string.
  */
 export function buttonTemplate(
@@ -20,9 +21,11 @@ export function buttonTemplate(
   styling,
   ariaLabel = "",
   type = "button",
+  disabled = false,
 ) {
   const label = ariaLabel ? ` aria-label="${escapeHTML(ariaLabel)}"` : "";
   const actionAttr = action ? ` data-action="${escapeHTML(action)}"` : "";
+  const disabledAttr = disabled ? " disabled" : "";
 
-  return `<button type="${escapeHTML(type)}"${actionAttr}${label} class="cursor-pointer ${styling}">${content}</button>`;
+  return `<button type="${escapeHTML(type)}"${actionAttr}${label}${disabledAttr} class="cursor-pointer ${styling}">${content}</button>`;
 }
