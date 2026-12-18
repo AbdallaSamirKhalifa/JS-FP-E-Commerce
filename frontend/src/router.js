@@ -5,6 +5,8 @@ import { showCheckout } from "./controllers/checkout.controller.js";
 import { showLogin } from "./controllers/login.controller.js";
 import { showProductDetail } from "./controllers/product-detail.controller.js";
 import { showRegister } from "./controllers/register.controller.js";
+import { showSellerOrders } from "./controllers/seller-orders.controller.js";
+import { showSellerProducts } from "./controllers/seller-products.controller.js";
 import { guestOnly, requireAuth } from "./controllers/guards.js";
 import { messageCardTemplate } from "./views/components/message-card.component.js";
 import { $ } from "./utils/dom.helper.js";
@@ -16,6 +18,8 @@ const routes = {
   "/register": { page: showRegister, guard: guestOnly },
   "/checkout": { page: showCheckout, guard: requireAuth },
   "/orders": { page: showBuyerOrders, guard: requireAuth },
+  "/seller/products": { page: showSellerProducts, guard: requireAuth },
+  "/seller/orders": { page: showSellerOrders, guard: requireAuth },
 };
 
 /**
