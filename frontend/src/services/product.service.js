@@ -326,10 +326,9 @@ export const getSuggestedProducts = async (product, limit = 4) => {
 
   const currentId = normalizeId(product.id);
   const suggestions = new Map();
-  const suggestedIds = [];
 
   for (const cached of approvedById.values()) {
-    if (suggestions.length >= max) break;
+    if (suggestions.size >= max) break;
     if (cached.id === currentId) continue;
 
     suggestions.set(cached.id, cached);
@@ -338,13 +337,15 @@ export const getSuggestedProducts = async (product, limit = 4) => {
   const remaining = max - suggestions.size;
   if (remaining > 0) {
     try {
+      // Ask for one extra item so the current product or a cached duplicate
+      // can be skipped without leaving a suggestion slot empty.
       const { products } = await searchApprovedProductsPage({
         page: 1,
-        limit: remaining,
+        limit: max + 1,
       });
 
       for (const candidate of products) {
-        if (suggestions.length >= max) break;
+        if (suggestions.size >= max) break;
         if (candidate.id === currentId) continue;
         if (candidate.isDeleted || suggestions.has(candidate.id)) continue;
 
